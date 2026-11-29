@@ -9,7 +9,7 @@ export const home = {
       lines: ['替你听，', '替你记，', '替你想。'],
       lead: '一部安卓手机就够：全天收音，自动转写，认出谁在说，再让 AI 整理成待办、约定和记忆。不用买硬件，不用注册账号，数据只在你自己手机里。',
       source: '看源码',
-      trust: ['不用注册账号', '没有我们的服务器', '人声检测与声纹在本机', '只录人声 · 实测约 0.5%/小时'],
+      trust: ['不用注册账号', '录音和记忆存在手机里', '人声检测与声纹在本机', '只录人声 · 实测约 0.5%/小时'],
       demo: [
         { who: '我', time: '14:32', text: '下周三之前把报价单发给老王，对了，钥匙放在玄关第二个抽屉了。', out: [['待办', '下周三前把报价单发给老王'], ['记忆', '钥匙在玄关第二个抽屉']] },
         { who: '妈妈', time: '13:10', text: '周六中午我们回来吃饭，想吃你做的糖醋排骨。', out: [['约定', '周六中午回家吃饭'], ['待办', '周六早上去买排骨']] },
@@ -90,10 +90,10 @@ export const home = {
     privacy: {
       eyebrow: '隐私',
       title: '你的记忆，只在你手里。',
-      lead: '涛声没有账号系统，也没有我们的服务器。默认情况下，什么都不会离开手机。',
+      lead: '涛声没有账号系统，录音和记忆都存在你的手机里。默认情况下，什么都不会离开手机。',
       stats: [
         ['0', '个账号', '不用注册，打开就能用。'],
-        ['0', '台我们的服务器', '我们收不到、也看不到你的任何数据。'],
+        ['0', '段录音存在我们的服务器上', '用官方服务时也只转发、不保存，不用于训练模型。'],
         ['3', '天后原录音自动删', '可设 1～365 天，标星的保留。'],
         ['100%', '本机人声检测与声纹', '本地转写可完全离线。'],
       ],
@@ -137,7 +137,7 @@ export const home = {
         ['涛声要钱吗？', '不要。App 免费，源码公开。云端转写和大模型按你自己账号下服务商的价格计费；用本地转写，转写这部分一分钱不花。'],
         ['需要买录音硬件吗？', '不需要，手机麦克风就够。USB、有线领夹麦插上就自动用；蓝牙耳机、大疆 Mic 在 设置 → 记录 → 录音管理 →「录音输入」里打开一次，以后连上就用，断开自动切回手机。'],
         ['支持哪些手机？', 'Android 10 及以上、64 位（arm64）手机，近几年的手机基本都是。主要在小米 14 Pro 上实测；华为、荣耀、鸿蒙（含卓易通）有专门的保活引导。骁龙 8 Gen 1、8+ Gen 1、8 Gen 2、8 Gen 3、8 至尊版、8 至尊版第 5 代会自动下载对应的 NPU 模型，本机识别更快（目前只在 8 Gen 3 上实测）；其他手机用 CPU 识别，照样能用。'],
-        ['录音会上传到你们的服务器吗？', '不会，我们没有服务器。只有你主动开启云端转写、大模型整理、推送或备份时，数据才会发往你自己配置的服务。'],
+        ['录音会上传到你们的服务器吗？', '默认不会。只有你选择用官方服务时，录音和文字才会经官方服务器处理：只用来完成这一次处理，官方服务器不保存，也不用于训练模型。用自己的密钥、本地转写、推送或备份时，数据直接发往你自己配置的服务，不经过我们的服务器。'],
         ['可以完全离线用吗？', '转写可以，下载本地 SenseVoice 模型即可。整理需要大模型，可以填局域网自建模型的地址，让转写和整理全程不出你自己的设备。'],
         ['费电吗？', '只在有人说话时录，安静时不录，实测约 0.5%/小时。夜间睡眠在没充电且电量低于 30% 时会提醒一次。'],
         ['源码用的是什么许可？', '从 0.4.0 起按 FSL-1.1-MIT 公开：个人、学习、研究和公司内部使用都不受影响；不允许拿去做与涛声竞争的商业产品。每个版本发布满两年，自动转为 MIT。0.3.1 及之前的版本是 MIT。'],
@@ -158,7 +158,7 @@ export const home = {
       lines: ['It listens.', 'It remembers.', 'It thinks.'],
       lead: 'All you need is your Android phone. It listens all day, transcribes, recognizes who is speaking, and lets AI turn it into todos, promises and memories. No hardware, no account, and your data never leaves your phone.',
       source: 'Source',
-      trust: ['No account', 'No server of ours', 'Voice detection & voiceprints on device', 'Speech only · ~0.5% battery/hour'],
+      trust: ['No account', 'Recordings stay on your phone', 'Voice detection & voiceprints on device', 'Speech only · ~0.5% battery/hour'],
       demo: [
         { who: 'Me', time: '14:32', text: 'Send Wang the quote before next Wednesday — oh, and the keys are in the second hallway drawer.', out: [['Todo', 'Send Wang the quote by Wed'], ['Memory', 'Keys: second hallway drawer']] },
         { who: 'Mom', time: '13:10', text: 'We’ll come over for lunch on Saturday. I’d love your sweet-and-sour ribs.', out: [['Plan', 'Lunch with Mom, Saturday noon'], ['Todo', 'Buy ribs Saturday morning']] },
@@ -239,10 +239,10 @@ export const home = {
     privacy: {
       eyebrow: 'Privacy',
       title: 'Your memory stays in your hands.',
-      lead: 'TaoSheng has no accounts and no server of ours. By default, nothing leaves your phone.',
+      lead: 'TaoSheng has no accounts; recordings and memories live on your phone. By default, nothing leaves it.',
       stats: [
         ['0', 'accounts', 'Install it and start. No sign-up.'],
-        ['0', 'servers of ours', 'We never receive or see any of your data.'],
+        ['0', 'recordings kept on our server', 'Even the official service only relays them, never keeps them or trains on them.'],
         ['3', 'days until raw audio is deleted', 'Adjustable from 1 to 365. Starred clips are kept.'],
         ['100%', 'on-device voice detection & voiceprints', 'Transcription can run fully offline.'],
       ],
@@ -286,7 +286,7 @@ export const home = {
         ['Does it cost anything?', 'No. The app is free and the source is public. Cloud transcription and LLM calls are billed by your own providers; with on-device transcription, that part costs nothing.'],
         ['Do I need recording hardware?', 'No, the phone mic is enough. USB and wired mics are used as soon as you plug them in; turn on Bluetooth earbuds or a DJI Mic once under Settings → Capture → Recording → Input, and it switches back to the phone when they disconnect.'],
         ['Which phones are supported?', 'Android 10+ on 64-bit (arm64) phones, which covers almost every recent phone. It is mainly tested on a Xiaomi 14 Pro, with keep-alive guides for Huawei, Honor and HarmonyOS. Snapdragon 8 Gen 1 through 8 Elite Gen 5 download a matching NPU model for faster on-device transcription (only tested on 8 Gen 3); other phones use the CPU.'],
-        ['Is my audio uploaded to your servers?', 'No — we don’t have servers. Data only leaves your phone when you turn on cloud transcription, an LLM, push channels or backup that you configured yourself.'],
+        ['Is my audio uploaded to your servers?', 'Not by default. Only if you choose the official service does audio or text pass through our server, used for that one request, never kept or used for training. With your own keys, on-device transcription, push or backup, data goes straight to services you configured, not through us.'],
         ['Can it run fully offline?', 'Transcription can, with the on-device SenseVoice model. The digest needs an LLM, but you can point it at a self-hosted model on your LAN.'],
         ['Battery?', 'It records only when someone speaks: about 0.5% per hour in testing. Sleep tracking reminds you once if you’re below 30% and not charging.'],
         ['What license is the source under?', 'From 0.4.0 it is FSL-1.1-MIT: personal, educational, research and internal company use are all fine; building a competing commercial product is not. Every release becomes MIT two years after it ships. Versions up to 0.3.1 are MIT.'],
