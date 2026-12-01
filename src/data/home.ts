@@ -101,7 +101,7 @@ export const home = {
       flowLocalItems: ['人声检测', '声纹认人', '本地转写', '数据库与搜索', '密钥存系统安全区'],
       flowOpt: '只有你打开时才用',
       flowOptItems: ['云端转写', '大模型整理', '推送通道', '云端备份'],
-      flowNote: '数据只发往你自己选的服务，用你自己的密钥。选本地转写 + 局域网自建模型，全程不出你自己的设备。',
+      flowNote: '数据只发往你自己选的服务：用自己的密钥时直连服务商；用官方服务时经官方服务器转发、不保存。选本地转写 + 局域网自建模型，全程不出你自己的设备。',
       erase: '“删除最近 N 分钟”“这段别记”，一键彻底抹掉。',
     },
     string: {
@@ -115,7 +115,7 @@ export const home = {
       eyebrow: '更多',
       title: '给想要更多的人。',
       cards: [
-        { k: 'models', t: '模型随你换', d: '内置十多家服务商，一键切换，可查余额。主模型断网、宕机或欠费，自动无缝切到备用。', chips: ['DeepSeek', '豆包', '通义千问', 'Kimi', '智谱', 'OpenAI 兼容', '局域网自建'] },
+        { k: 'models', t: '模型随你换', d: '不想申请密钥就用官方服务，按用量扣点；也内置十多家服务商，一键切换，可查余额。主模型断网、宕机或欠费，自动无缝切到备用。', chips: ['官方服务', 'DeepSeek', '豆包', '通义千问', 'Kimi', '智谱', 'OpenAI 兼容', '局域网自建'] },
         { k: 'agent', t: '复制给智能体', d: '记忆按天写成 Markdown + JSON。在同步文件夹点“复制给智能体”，粘贴给 Claude Code、Codex，它就拿到了你的 24 小时人生上下文（只读）。' },
         { k: 'push', t: '10 种推送通道', d: '回顾、待办、技能卡片、每日记忆文档，增量推送，没有变化不连云端。', chips: ['企业微信', '飞书', '钉钉', 'Telegram', '邮件', 'Notion', 'PushPlus', 'Server 酱', '同步文件夹', 'Webhook'] },
         { k: 'backup', t: '加密增量备份', d: '默认每晚备份到手机本地；再加坚果云、WebDAV、S3 兼容存储，口令加密，保留 3 / 7 / 30 天版本。换手机，连设置和密钥一键恢复。' },
@@ -134,7 +134,7 @@ export const home = {
     faq: {
       title: '常见问题',
       items: [
-        ['涛声要钱吗？', '不要。App 免费，源码公开。云端转写和大模型按你自己账号下服务商的价格计费；用本地转写，转写这部分一分钱不花。'],
+        ['涛声要钱吗？', 'App 免费，源码公开。用自己的密钥时，云端转写和大模型按你账号下服务商的价格计费；不想申请密钥，也可以用官方服务，按实际用量扣点。用本地转写，转写这部分一分钱不花。'],
         ['需要买录音硬件吗？', '不需要，手机麦克风就够。USB、有线领夹麦插上就自动用；蓝牙耳机、大疆 Mic 在 设置 → 记录 → 录音管理 →「录音输入」里打开一次，以后连上就用，断开自动切回手机。'],
         ['支持哪些手机？', 'Android 10 及以上、64 位（arm64）手机，近几年的手机基本都是。主要在小米 14 Pro 上实测；华为、荣耀、鸿蒙（含卓易通）有专门的保活引导。骁龙 8 Gen 1、8+ Gen 1、8 Gen 2、8 Gen 3、8 至尊版、8 至尊版第 5 代会自动下载对应的 NPU 模型，本机识别更快（目前只在 8 Gen 3 上实测）；其他手机用 CPU 识别，照样能用。'],
         ['录音会上传到你们的服务器吗？', '默认不会。只有你选择用官方服务时，录音和文字才会经官方服务器处理：只用来完成这一次处理，官方服务器不保存，也不用于训练模型。用自己的密钥、本地转写、推送或备份时，数据直接发往你自己配置的服务，不经过我们的服务器。'],
@@ -250,7 +250,7 @@ export const home = {
       flowLocalItems: ['Voice detection', 'Voiceprints', 'Local transcription', 'Database & search', 'Keys in Android Keystore'],
       flowOpt: 'Only if you turn them on',
       flowOptItems: ['Cloud transcription', 'LLM digest', 'Push channels', 'Cloud backup'],
-      flowNote: 'Data only goes to services you choose, with your own keys. Pick local transcription plus a self-hosted model on your LAN and nothing leaves your own devices.',
+      flowNote: 'Data only goes to services you choose: straight to your providers with your own keys, or relayed (not stored) by the official server if you use the official service. Pick local transcription plus a self-hosted model on your LAN and nothing leaves your own devices.',
       erase: '“Delete the last N minutes” and “don’t record this” erase it for good.',
     },
     string: {
@@ -283,7 +283,7 @@ export const home = {
     faq: {
       title: 'FAQ',
       items: [
-        ['Does it cost anything?', 'No. The app is free and the source is public. Cloud transcription and LLM calls are billed by your own providers; with on-device transcription, that part costs nothing.'],
+        ['Does it cost anything?', 'The app is free and the source is public. With your own keys, cloud transcription and LLM calls are billed by your providers; or use the official service and pay per use in credits. On-device transcription costs nothing.'],
         ['Do I need recording hardware?', 'No, the phone mic is enough. USB and wired mics are used as soon as you plug them in; turn on Bluetooth earbuds or a DJI Mic once under Settings → Capture → Recording → Input, and it switches back to the phone when they disconnect.'],
         ['Which phones are supported?', 'Android 10+ on 64-bit (arm64) phones, which covers almost every recent phone. It is mainly tested on a Xiaomi 14 Pro, with keep-alive guides for Huawei, Honor and HarmonyOS. Snapdragon 8 Gen 1 through 8 Elite Gen 5 download a matching NPU model for faster on-device transcription (only tested on 8 Gen 3); other phones use the CPU.'],
         ['Is my audio uploaded to your servers?', 'Not by default. Only if you choose the official service does audio or text pass through our server, used for that one request, never kept or used for training. With your own keys, on-device transcription, push or backup, data goes straight to services you configured, not through us.'],

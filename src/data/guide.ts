@@ -7,7 +7,7 @@ export interface Chapter { id: string; title: string; summary: string; html: str
 export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: string; toc: string; help: string; helpBody: string; chapters: Chapter[] }> = {
   zh: {
     title: '新手指南 · 涛声 TaoSheng',
-    desc: '涛声使用手册：安装与开箱、转写和大模型怎么选、后台保活、声纹认人、专题录音、待办提醒、寻物、位置足迹、夜间睡眠、通话录音、推送备份与智能体。',
+    desc: '涛声使用手册：安装与开箱、转写和大模型怎么选、官方服务、后台保活、声纹认人、专题录音、整理技能、待办提醒、寻物、位置足迹、夜间睡眠、通话录音、推送备份与智能体。',
     lead: '一份手册讲清楚每个功能怎么配。不知道从哪开始，就按顺序看前三章。',
     toc: '目录',
     help: '还是没弄明白？',
@@ -26,7 +26,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <h3>开箱向导（约 3 分钟）</h3>
 <ol>
 <li><strong>打开必要权限</strong>：麦克风、通知、电池白名单。每一项都会先说明用途，再弹系统确认。同时后台会自动下载本机转写模型（约 170～330 MB，用流量时会提醒）。转写默认就用本机识别，免费、录音不出手机；跳过向导的，开始聆听后连上 WiFi 也会自动准备。</li>
-<li><strong>配置整理模型</strong>：点「去 DeepSeek 获取密钥」，在网页里创建密钥并复制，回到涛声会自动识别剪贴板并测试。也可以先选“以后再说”。</li>
+<li><strong>配置整理模型</strong>：默认用<a href="#official">官方整理服务</a>，不用注册别的平台，按实际用量扣点；新手机能领体验点时会写明送多少，领不了可以输入兑换码。想用自己的密钥，点「我有自己的大模型密钥」→「去 DeepSeek 获取密钥」，在网页里创建密钥并复制，回到涛声会自动识别剪贴板并测试。也可以先选“以后再说”。</li>
 <li><strong>说句话试试</strong>：模型装好后说一句话，当场就能看到转写和整理出的事件、待办。</li>
 <li><strong>其他设置（可选）</strong>：向导最后会问要不要现在设置后台保活、云端备份、推送、足迹。建议先把<a href="#background">后台保活</a>设好。</li>
 </ol>
@@ -38,7 +38,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <tr><th>记忆</th><td>按天的回顾、关键信息、重点 ★、灵感和技能卡片。</td></tr>
 <tr><th>待办</th><td>待确认 / 进行中 / 已完成；左滑标重点，右滑删除。</td></tr>
 </table>
-<p>设置分四组：<span class="path">记录</span>（录音管理、外接设备、语音转写、人物声纹）、<span class="path">整理</span>（整理模型、整理技能、推送通道）、<span class="path">线索</span>（环境声音、屏幕时间、位置足迹、夜间睡眠）、<span class="path">通用</span>（备份恢复、版本更新、高级诊断、关于涛声）。设置页顶部可以直接搜，比如搜“耗电”“不录”。</p>`,
+<p>设置页最上方是 <span class="path">官方服务</span>，显示剩余点数。下面分四组：<span class="path">记录</span>（录音管理、外接设备、语音转写、人物声纹）、<span class="path">整理</span>（整理模型、整理技能、推送通道）、<span class="path">线索</span>（环境声音、屏幕时间、位置足迹、夜间睡眠）、<span class="path">通用</span>（备份恢复、版本更新、高级诊断、关于涛声）。设置页顶部可以直接搜，比如搜“耗电”“不录”。</p>`,
       },
       {
         id: 'models', title: '转写和大模型怎么选', summary: '本地还是云端？哪家模型？一张表说清。',
@@ -48,20 +48,49 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <table>
 <tr><th>方式</th><td>适合谁</td></tr>
 <tr><th>本机识别（默认）</th><td>最在意隐私、不想花钱。SenseVoice 模型在手机上完全离线识别，只在说话停顿处切段，照常区分说话人。骁龙 8 Gen 1 到 8 至尊版第 5 代会自动下载对应的 NPU 模型加速（目前只在 8 Gen 3 上实测过），用不了就自动改用 CPU。</td></tr>
+<tr><th>官方云端转写</th><td>想更准、又不想自己申请密钥。按录音时长扣点，默认关闭；第一次开启会说明扣点更多、音频会经官方服务器转给模型（不保存）。可以设每天最多扣多少点，到了上限当天剩下的录音改用本机转写。</td></tr>
 <tr><th>豆包语音</th><td>想要更快更准。填豆包语音 API Key；有火山方舟 Agent Plan 套餐的，也可以填套餐的专属 Key。</td></tr>
 <tr><th>阿里百炼千问</th><td>多人对话多，需要服务端直接区分说话人。</td></tr>
 <tr><th>自定义接口</th><td>有自己的转写服务。支持 OpenAI 兼容接口，可逐句返回时间和说话人。</td></tr>
 </table>
 <h3>大模型：设置 → 整理 → 整理模型</h3>
 <ul>
-<li>默认用 DeepSeek，开箱向导里点一下就能拿到密钥。</li>
+<li>不想申请密钥：选 <a href="#official">官方整理服务</a>，按实际用量扣点。也可以只在自己的密钥出问题时用点数兜底（需要你勾选同意，默认不开）。</li>
+<li>用自己的密钥：开箱向导里点一下就能拿到 DeepSeek 密钥。</li>
 <li>内置豆包、通义、Kimi、智谱等十多家服务商，一键切换，可查余额、低额提醒。</li>
 <li>任意 OpenAI 兼容接口都能填，支持自定义请求头（内置 OpenCode Go），也支持局域网自建模型。</li>
 <li>配置多个模型时，主模型断网、宕机或欠费，会自动切到备用模型。</li>
-<li>「整理前先思考」默认打开：分条更准、不容易切碎，费用约为不开时的 3～5 倍。想省钱可以在 <span class="path">设置 → 整理 → 整理模型</span> 里关掉。</li>
+<li>「整理前先思考」默认打开：待办少而准，不会把想法、闲聊或别人的事提成一堆待办。用自己密钥时费用约为不开时的 2～3 倍，整理也会慢一些，想关可以在 <span class="path">设置 → 整理 → 整理模型</span> 里关掉。官方整理服务固定先思考。</li>
 <li>思考模型、慢模型也能用：边生成边接收，太久没动静会自动把一批切小。</li>
 </ul>
-<blockquote>想全程不出自己的设备：转写选本地，整理填局域网自建模型的地址。</blockquote>`,
+<blockquote>想全程不出自己的设备：转写选本地，整理填局域网自建模型的地址。</blockquote>
+<h3>整理错了怎么改</h3>
+<ul>
+<li>待办、约定、关键信息、灵感、决定等记下的每一条都能点开编辑，待办还能改“和谁”。</li>
+<li>人名认错了：点人名改，可以选“当天所有事件”一起改，或“只改这一件事”。</li>
+<li>改过原话后，事件上会一直显示“原话已改 · 重新整理”，点一下按新原话重新整理；不需要可以关掉标记。</li>
+<li>你改过的内容，以后重新整理也不会被覆盖。</li>
+</ul>`,
+      },
+      {
+        id: 'official', title: '官方服务', summary: '不用申请密钥，按用量扣点。',
+        html: `
+<p>不想自己去各家平台申请密钥，也能用整理、问问和云端转写：按实际用量扣“点”，用多少扣多少。用自己密钥的不受影响，不打开就不会走官方服务、不会扣点。</p>
+<h3>在哪：设置 → 官方服务</h3>
+<ul>
+<li>能看剩余点数、每日用量和每一笔明细。</li>
+<li>目前通过兑换码开通：点「有兑换码？去兑换」。新手机能领体验点时会写明送多少。</li>
+<li>会员每 30 天发一次点数，当期没用完的清零；加量包永不过期，会员点数用完后再扣。</li>
+<li>每个商品下面写着“用于整理约多少分钟 · 用于转写+整理约多少分钟”，受语速、说话是否零碎、整理频率等影响，仅供参考，以点数明细为准。</li>
+<li>没有账号，不收集手机号。第一次充值后会提醒保存<strong>恢复码</strong>，换手机时用它把余额转过去。</li>
+</ul>
+<h3>怎么用</h3>
+<ul>
+<li>整理、问问：在 <span class="path">设置 → 整理 → 整理模型</span> 选“官方整理服务”。</li>
+<li>转写：默认仍是本机识别、不扣点；想更准可在 <span class="path">设置 → 记录 → 语音转写</span> 打开官方云端转写，并设每天最多扣多少点。</li>
+<li>只想兜底：用自己的密钥，勾选同意后，密钥出问题时才用点数顶上。</li>
+</ul>
+<p>官方服务器只转发、不保存录音和文字，也不用于训练模型。维护、调价等公告会显示在首页，点“知道了”就不再出现。</p>`,
       },
       {
         id: 'background', title: '让它一直在后台', summary: '各品牌手机的保活设置，最影响体验的一步。',
@@ -103,10 +132,23 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <p>选“培训”时不区分说话人，适合听课。桌面小组件“涛声快捷”可以一键开专题；专题进行中，小组件会变成“记一下”。</p>`,
       },
       {
+        id: 'skills', title: '整理技能', summary: '会议速记、收工打卡、每周回顾……自动出卡片。',
+        html: `
+<p><span class="path">设置 → 整理 → 整理技能</span> 里是涛声会做的各种卡片，由你决定开哪些。卡片会放进“记忆”的当天里。</p>
+<ul>
+<li>官方技能：会议速记、收工打卡、每周回顾、情绪日记，以及新加的<strong>课堂笔记</strong>（上课时整理主题、要点，布置的作业进待办；默认关闭，需要时打开）。</li>
+<li>每个技能都能改要求、复制一份改成自己的，也能新建；改之前可以先试跑看效果。</li>
+<li>“说完自动识别”的技能（如会议速记）可以设<strong>推送时段</strong>，例如只在 8:00–22:00 推送；时段外出的卡照样进时间线，到点合成一条通知。定时技能的时间就是推送时间。</li>
+<li>技能卡可以编辑：打开卡片点「编辑」，每一项（原话引用除外）都能改，改错了可以“恢复原稿”。改过的卡重新生成时会另出一张新卡，不覆盖。</li>
+</ul>`,
+      },
+      {
         id: 'todo', title: '待办与提醒', summary: '自动摘待办、语音加待办、闹钟级强提醒。',
         html: `
 <ul>
 <li>原话里答应的事会自动变成待办，先放在「待确认」，点接受或忽略。说一句“发了”，相关待办会自动完成。</li>
+<li>同一件事已经在待办里（包括近期忽略过的），整理时不会重复新建；截止时间不同的仍然分开。</li>
+<li>点开待办可以改内容、“和谁”和截止时间。长按待办可以多选，把重复的几条合并为一条。</li>
 <li>手动添加：通知栏、长按桌面图标或小组件，随口说一句就能加。</li>
 <li>待办页有周 / 月日历视图，过期的可以一键改到今天；也能一键加到手机日历。</li>
 <li><strong>强提醒</strong>：给待办设具体的时间点，打开强提醒后到点会持续响铃震动，锁屏整屏提醒，直到你回应。第一次设置时，涛声会列出需要打开的系统功能，照着打开即可。</li>
@@ -218,7 +260,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
   },
   en: {
     title: 'Getting started — TaoSheng',
-    desc: 'The TaoSheng guide: install and first run, choosing transcription and LLM, keeping it alive in the background, voiceprints, topics, todos, things, places, sleep tracking, call recordings, push, backup and AI agents.',
+    desc: 'The TaoSheng guide: install and first run, choosing transcription and LLM, the official service, keeping it alive in the background, voiceprints, topics, digest skills, todos, things, places, sleep tracking, call recordings, push, backup and AI agents.',
     lead: 'Everything from install to daily use in one place. Not sure where to begin? Read the first three chapters in order.',
     toc: 'Contents',
     help: 'Still stuck?',
@@ -237,7 +279,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <h3>Setup wizard (about 3 minutes)</h3>
 <ol>
 <li><strong>Permissions</strong>: microphone, notifications and battery whitelist, each explained before Android asks. The on-device transcription model (170–330 MB) downloads in the background; you’re warned on mobile data. On-device transcription is the default — free, and audio never leaves the phone.</li>
-<li><strong>Digest model</strong>: tap “Get a DeepSeek key”, create and copy a key, and TaoSheng picks it up from the clipboard and tests it. You can skip this for now.</li>
+<li><strong>Digest model</strong>: the default is the <a href="#official">official digest service</a> — no other sign-up, pay per use in credits; new phones may get trial credits, otherwise enter a redeem code. To use your own key, tap “I have my own LLM key” → “Get a DeepSeek key”, create and copy a key, and TaoSheng picks it up from the clipboard and tests it. You can skip this for now.</li>
 <li><strong>Say something</strong>: once the model is ready, speak a sentence and see the transcript, events and todos appear.</li>
 <li><strong>Optional</strong>: keep-alive, backup, push and places. Set up <a href="#background">keep-alive</a> first.</li>
 </ol>
@@ -249,7 +291,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <tr><th>Memory</th><td>Daily reviews, key facts, starred items, ideas and skill cards.</td></tr>
 <tr><th>Todo</th><td>To confirm / doing / done. Swipe left to star, right to delete.</td></tr>
 </table>
-<p>Settings has four groups: <span class="path">Capture</span>, <span class="path">Digest</span>, <span class="path">Context</span> (ambient sound, screen time, places, sleep) and <span class="path">General</span>. Search at the top — try “battery”.</p>
+<p>The <span class="path">Official service</span> entry at the top of Settings shows your credit balance. Below it are four groups: <span class="path">Capture</span>, <span class="path">Digest</span>, <span class="path">Context</span> (ambient sound, screen time, places, sleep) and <span class="path">General</span>. Search at the top — try “battery”.</p>
 <p class="note">The app’s interface is currently in Chinese; menu names here are translated.</p>`,
       },
       {
@@ -259,19 +301,42 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <h3>Transcription: Settings → Capture → Transcription</h3>
 <table>
 <tr><th>On-device (default)</th><td>Most private and free. SenseVoice runs fully offline and still separates speakers. Snapdragon 8 Gen 1 through 8 Elite Gen 5 get an NPU model automatically (only tested on 8 Gen 3); otherwise it falls back to the CPU.</td></tr>
+<tr><th>Official cloud</th><td>More accurate without getting your own key. Billed in credits by audio length, off by default; turning it on explains that it costs more and that audio passes through the official server (not stored). Set a daily credit limit; past it, the rest of the day falls back to on-device.</td></tr>
 <tr><th>Doubao</th><td>Faster and more accurate. Use a Doubao speech API key, or a Volcengine Agent Plan key.</td></tr>
 <tr><th>Alibaba Qwen</th><td>Lots of multi-person conversation; the service separates speakers itself.</td></tr>
 <tr><th>Custom</th><td>Your own OpenAI-compatible service, with per-line timing and speakers.</td></tr>
 </table>
 <h3>LLM: Settings → Digest → Digest model</h3>
 <ul>
-<li>DeepSeek by default; the wizard gets you a key in a tap.</li>
+<li>No key needed with the <a href="#official">official digest service</a>, billed in credits. You can also use credits only as a fallback when your own key fails (opt-in, off by default).</li>
+<li>Your own key: the wizard gets you a DeepSeek key in a tap.</li>
 <li>A dozen built-in providers (Doubao, Qwen, Kimi, Zhipu…) with one-tap switching and balance alerts.</li>
 <li>Any OpenAI-compatible endpoint, custom headers, or a self-hosted model on your LAN.</li>
 <li>With several models configured, it fails over automatically when the main one is down or out of credit.</li>
-<li>“Think before digesting” is on by default: better-split events at roughly 3–5× the cost. Turn it off in <span class="path">Settings → Digest → Digest model</span>.</li>
+<li>“Think before digesting” is on by default: fewer, more accurate todos. With your own key it costs about 2–3× as much and is slower; turn it off in <span class="path">Settings → Digest → Digest model</span>. The official digest service always thinks first.</li>
 </ul>
-<blockquote>Fully on your own devices: on-device transcription plus a LAN-hosted model.</blockquote>`,
+<blockquote>Fully on your own devices: on-device transcription plus a LAN-hosted model.</blockquote>
+<h3>Fixing what the digest got wrong</h3>
+<ul>
+<li>Every todo, promise, key fact, idea and decision can be edited; todos also let you change “with whom”.</li>
+<li>Wrong name? Tap it and rename it for every event that day, or just this one.</li>
+<li>After you edit the transcript, the event keeps a “Transcript edited · Re-digest” marker until you re-digest or dismiss it.</li>
+<li>Your edits survive later re-digests.</li>
+</ul>`,
+      },
+      {
+        id: 'official', title: 'Official service', summary: 'No API keys needed; pay per use in credits.',
+        html: `
+<p>Use digest, Ask and cloud transcription without getting keys from any provider: you pay per use in credits. If you use your own keys, nothing changes — the official service is never used or charged unless you turn it on.</p>
+<ul>
+<li><span class="path">Settings → Official service</span> shows your balance, daily usage and every charge.</li>
+<li>For now it’s activated with a redeem code (“Have a code? Redeem”). New phones may get trial credits.</li>
+<li>Memberships grant credits every 30 days (unused credits expire at the end of the period); add-on packs never expire and are used after membership credits.</li>
+<li>Each product shows roughly how many minutes it covers for digesting, and for transcription plus digesting. These are estimates that vary with speaking pace and how often digests run; the ledger is authoritative.</li>
+<li>No account, no phone number. After your first top-up you’ll be asked to save a <strong>recovery code</strong> to move your balance to a new phone.</li>
+<li>The official server only relays your audio and text; it doesn’t store them or use them for training.</li>
+</ul>
+<p class="note">The official service is currently offered in the Chinese edition.</p>`,
       },
       {
         id: 'background', title: 'Keep it running', summary: 'Per-brand keep-alive settings — the step that matters most.',
@@ -309,10 +374,23 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 </ol>`,
       },
       {
+        id: 'skills', title: 'Digest skills', summary: 'Meeting notes, end-of-day check-ins, weekly reviews — as cards.',
+        html: `
+<p><span class="path">Settings → Digest → Skills</span> lists the cards TaoSheng can make; you choose which to turn on. Cards go into that day in Memory.</p>
+<ul>
+<li>Built-in skills: meeting notes, end-of-day check-in, weekly review, mood diary, and the new <strong>class notes</strong> (topics and key points from a class, homework goes to todos; off by default).</li>
+<li>Edit a skill’s instructions, copy it into your own version, or create one; try it on real data before saving.</li>
+<li>Skills that run after each digest (like meeting notes) can have a <strong>push window</strong>, e.g. 8:00–22:00. Cards made outside it still appear in the timeline and are sent as one notification when the window opens.</li>
+<li>Cards are editable: open one and tap “Edit”. Every field except quotes can be changed, with “Restore original” to undo. Re-generating creates a new card instead of overwriting an edited one.</li>
+</ul>`,
+      },
+      {
         id: 'todo', title: 'Todos & reminders', summary: 'Automatic todos, voice todos, alarm-grade reminders.',
         html: `
 <ul>
 <li>Promises become todos under “To confirm”. Say “sent it” later and the matching todo completes itself.</li>
+<li>If the same thing is already a todo (or one you recently ignored), it isn’t added again; different due times stay separate.</li>
+<li>Open a todo to edit its text, “with whom” and due time. Long-press to select several and merge duplicates into one.</li>
 <li>Add by voice from the notification, a long-press on the app icon, or the widget.</li>
 <li>Week/month calendar views; move overdue items to today in one tap; add to your phone calendar.</li>
 <li><strong>Alarm reminders</strong> ring and vibrate full-screen on the lock screen until you respond. The app lists the system switches needed the first time.</li>
