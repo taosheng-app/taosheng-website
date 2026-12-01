@@ -2,6 +2,8 @@ name = "taosheng-official-site"
 compatibility_date = "2024-01-01"
 pages_build_output_dir = "dist"
 
-[[kv_namespaces]]
+# 下载计数，表结构见 db/schema.sql
+[[d1_databases]]
 binding = "STATS"
-id = "5199f04eac2d49d6be7a94e58d38da96"
+database_name = "taosheng-stats"
+database_id = "23038af3-c6da-440c-adbf-6fc39254d05a"

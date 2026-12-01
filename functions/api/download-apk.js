@@ -3,23 +3,31 @@ const RELEASE_BASE =
 const STABLE_VERSION = /^\d+(?:\.\d+)+$/;
 const HEADERS = { 'cache-control': 'no-store' };
 
-// 下载计数：绑定了 KV（STATS）才记，没绑定时直接跳过，不影响下载。
-// 键：dl:total、dl:YYYY-MM-DD、dl:YYYY-MM-DD:wechat、dl:YYYY-MM-DD:en（北京时间）
+// 下载计数：绑定了 D1（STATS，库 taosheng-stats）才记，没绑定或出错时跳过，不影响下载。
+// 表 downloads(day, kind, n)，day 为北京时间；kind 见 db/schema.sql。
+const BOT_UA = /bot|spider|crawl|slurp|preview|headless|python|curl|wget|go-http|okhttp|java\/|facebookexternalhit/i;
+
 async function count(env, request) {
-  const kv = env.STATS;
-  if (!kv) return;
+  const db = env.STATS;
+  if (!db) return;
   const day = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
   const ua = request.headers.get('user-agent') || '';
   const ref = request.headers.get('referer') || '';
-  const keys = ['dl:total', `dl:${day}`];
-  if (/MicroMessenger/i.test(ua)) keys.push(`dl:${day}:wechat`);
-  let path = '';
-  try { path = new URL(ref).pathname; } catch {}
-  if (/^\/en(\/|$)/.test(path)) keys.push(`dl:${day}:en`);
-  await Promise.all(keys.map(async (k) => {
-    const n = Number(await kv.get(k)) || 0;
-    await kv.put(k, String(n + 1));
-  }));
+  let kinds;
+  if (!ua || BOT_UA.test(ua)) {
+    kinds = ['bot'];
+  } else {
+    kinds = ['all'];
+    if (/MicroMessenger/i.test(ua)) kinds.push('wechat');
+    let path = '';
+    try { path = new URL(ref).pathname; } catch {}
+    if (/^\/en(\/|$)/.test(path)) kinds.push('en');
+  }
+  const stmt = db.prepare(
+    'INSERT INTO downloads (day, kind, n) VALUES (?1, ?2, 1) ' +
+    'ON CONFLICT (day, kind) DO UPDATE SET n = n + 1',
+  );
+  await db.batch(kinds.map((k) => stmt.bind(day, k)));
 }
 
 export async function onRequestGet({ request, env, waitUntil }) {
