@@ -1,0 +1,39 @@
+---
+// iPhone 版 TestFlight 公开内测入口：首页首屏和下载页共用
+import { type Lang } from '../data/i18n';
+interface Props { lang: Lang; class?: string; style?: string }
+const { lang, class: cls, style } = Astro.props;
+const TESTFLIGHT = 'https://testflight.apple.com/join/q9xMS3Mg';
+const WALL = 'https://wall.taosheng.app';
+const T = lang === 'zh'
+  ? {
+      title: 'iPhone 版内测中', req: 'iOS 26 及以上', join: '加入内测',
+      steps: ['在 App Store 安装苹果的「TestFlight」', '用 iPhone 打开内测链接，点「接受」', '点「安装」，之后的更新也在 TestFlight 里'],
+      tip: '微信里打不开的话，先点右上角，选「在浏览器打开」。', fb: '意见反馈：',
+    }
+  : {
+      title: 'iPhone beta', req: 'iOS 26 or later', join: 'Join the beta',
+      steps: ['Install Apple’s TestFlight from the App Store', 'Open the invite link on your iPhone and tap Accept', 'Tap Install. Updates arrive through TestFlight'],
+      tip: '', fb: 'Feedback: ',
+    };
+---
+<div class:list={['ios-beta', cls]} style={style} id="ios-beta">
+  <div class="flex items-center gap-3">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="shrink-0"><path d="M16.37 12.74c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.66zM14.1 5.98c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+    <p class="min-w-0 leading-tight"><b class="text-[15px]">{T.title}</b><span class="block text-[12px] text-[var(--color-ink-3)]">{T.req}</span></p>
+    <a href={TESTFLIGHT} target="_blank" rel="noopener" class="join ml-auto">{T.join} →</a>
+  </div>
+  <ol class="mt-3 space-y-1 text-[13.5px] leading-6 text-[var(--color-ink-2)]">
+    {T.steps.map((s, i) => <li class="flex gap-2"><span class="tnum font-semibold text-[var(--color-accent-deep)]">{i + 1}</span>{s}</li>)}
+  </ol>
+  {T.tip && <p class="mt-2.5 text-[12.5px] leading-5 text-[var(--color-ink-3)]">{T.tip}</p>}
+  <p class="mt-1.5 text-[12.5px] leading-5 text-[var(--color-ink-3)]">
+    {T.fb}<a href={WALL} target="_blank" rel="noopener" class="underline decoration-[var(--color-accent)]/40 underline-offset-4 hover:text-[var(--color-ink)]">wall.taosheng.app</a>
+  </p>
+</div>
+
+<style>
+  .ios-beta { padding: 16px 18px; border-radius: 20px; background: rgba(255, 255, 255, 0.72); border: 1px solid var(--color-line); }
+  .join { flex: none; padding: 6px 14px; border-radius: 999px; background: var(--color-ink); color: #fff; font-size: 13px; font-weight: 600; transition: background .2s; }
+  .join:hover { background: var(--color-accent-deep); }
+</style>

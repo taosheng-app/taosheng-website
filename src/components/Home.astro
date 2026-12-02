@@ -10,6 +10,7 @@ import ScreenFootprint from './phone/ScreenFootprint.astro';
 import ScreenThings from './phone/ScreenThings.astro';
 import ScreenAlarm from './phone/ScreenAlarm.astro';
 import DownloadButton from './DownloadButton.astro';
+import IosBeta from './IosBeta.astro';
 import { home } from '../data/home';
 import { pathFor, ui, type Lang } from '../data/i18n';
 import { REPO, getRelease, mb } from '../data/release';
@@ -35,13 +36,20 @@ const news = (await getChangelog())[0];
     </div>
     <div class="wrap relative grid items-center gap-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
       <div>
-        {news && (
-          <a href={`${l('/changelog')}#v${news.version}`} class="news-pill reveal mb-6" data-news={news.version}>
-            <span class="news-tag tnum">v{news.version}</span>
-            <span class="news-text">{zh ? shortHeadline(news.headline) : 'See what’s new'}</span>
-            <span aria-hidden="true">→</span>
+        <div class="reveal mb-6 flex flex-wrap gap-2.5">
+          <a href="#ios-beta" class="news-pill">
+            <span class="news-tag">iPhone</span>
+            <span class="news-text">{zh ? 'iOS 版开放内测' : 'iOS beta is open'}</span>
+            <span aria-hidden="true">↓</span>
           </a>
-        )}
+          {news && (
+            <a href={`${l('/changelog')}#v${news.version}`} class="news-pill" data-news={news.version}>
+              <span class="news-tag tnum">v{news.version}</span>
+              <span class="news-text">{zh ? shortHeadline(news.headline) : 'See what’s new'}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          )}
+        </div>
         <p class="reveal flex items-center gap-2.5 text-[13px] font-medium text-[var(--color-ink-2)]">
           <span class="live-dot"></span>{T.hero.live}
         </p>
@@ -66,6 +74,7 @@ const news = (await getChangelog())[0];
           </div>
           <p class="mt-3.5 text-[13px] tnum text-[var(--color-ink-3)]" data-release-meta>{ui[lang].meta(r.version, mb(r.size))} · {ui[lang].viaMs}</p>
         </div>
+        <IosBeta lang={lang} class="reveal mt-6 max-w-[31rem]" style="--d:480ms" />
         <ul class="reveal mt-12 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-[var(--color-ink-3)]" style="--d:520ms">
           {T.hero.trust.map((x) => <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="var(--color-accent)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>{x}</li>)}
         </ul>
