@@ -4,6 +4,7 @@ import DownloadButton from './DownloadButton.astro';
 import IosBeta from './IosBeta.astro';
 import { pathFor, type Lang } from '../data/i18n';
 import { getRelease, mb, releaseDate, REPO, RELEASES, MS_BASE, CERT_SHA256 } from '../data/release';
+import { IS_CC } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const zh = lang === 'zh';
@@ -113,13 +114,13 @@ const notes = r.notes.split('\n').map((x) => x.trim()).filter(Boolean);
         <h2 class="mt-14 text-[1.8rem] font-bold tracking-tight reveal">{T.mirrors}</h2>
         <div class="reveal mt-6 grid gap-3">
           <a class="mirror" href={`${MS_BASE.replace('/resolve/master/', '')}`} target="_blank" rel="noopener"><b>{T.ms}</b><span>{T.msD}</span></a>
-          <a class="mirror" href={RELEASES} target="_blank" rel="noopener"><b>{T.gh}</b><span>{T.ghD}</span></a>
+          {!IS_CC && <a class="mirror" href={RELEASES} target="_blank" rel="noopener"><b>{T.gh}</b><span>{T.ghD}</span></a>}
         </div>
       </div>
     </div>
   </section>
 
-  <section class="py-16 pb-28">
+  {!IS_CC && <section class="py-16 pb-28">
     <div class="wrap">
       <div class="reveal rounded-[32px] bg-[var(--color-ink)] p-8 text-white sm:p-12">
         <h2 class="text-[1.8rem] font-bold tracking-tight">{T.src}</h2>
@@ -131,7 +132,8 @@ echo "sdk.dir=/path/to/android-sdk" &gt; local.properties
         <a href={`${REPO}#-技术架构与开发指南`} target="_blank" rel="noopener" class="mt-6 inline-block text-[14px] text-white/70 underline decoration-white/30 underline-offset-4 hover:text-white">README →</a>
       </div>
     </div>
-  </section>
+  </section>}
+  {IS_CC && <div class="pb-28" />}
 </Base>
 
 <style>

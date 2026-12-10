@@ -1,5 +1,5 @@
 const paths = ['/', '/guide', '/download', '/changelog', '/about', '/privacy', '/terms'];
-const SITE = 'https://taosheng.app';
+import { SITE } from '../data/site';
 export function GET() {
   const urls = paths.flatMap((p) => {
     const zh = SITE + p, en = SITE + (p === '/' ? '/en/' : `/en${p}`);

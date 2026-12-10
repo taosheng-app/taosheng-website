@@ -26,7 +26,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <h3>开箱向导（约 3 分钟）</h3>
 <ol>
 <li><strong>打开必要权限</strong>：麦克风、通知、电池白名单。每一项都会先说明用途，再弹系统确认。同时后台会自动下载本机转写模型（约 170～330 MB，用流量时会提醒）。转写默认就用本机识别，免费、录音不出手机；跳过向导的，开始聆听后连上 WiFi 也会自动准备。</li>
-<li><strong>配置整理模型</strong>：默认用<a href="#official">官方整理服务</a>，不用注册别的平台，按实际用量扣点；新手机能领体验点时会写明送多少，领不了可以输入兑换码。想用自己的密钥，点「我有自己的大模型密钥」→「去 DeepSeek 获取密钥」，在网页里创建密钥并复制，回到涛声会自动识别剪贴板并测试。也可以先选“以后再说”。</li>
+<li><strong>配置整理模型</strong>：默认用<a href="#official">官方整理服务</a>，不用注册别的平台，按实际用量扣点。想用自己的密钥，点「我有自己的大模型密钥」→「去 DeepSeek 获取密钥」，在网页里创建密钥并复制，回到涛声会自动识别剪贴板并测试。也可以先选“以后再说”。</li>
 <li><strong>说句话试试</strong>：模型装好后说一句话，当场就能看到转写和整理出的事件、待办。</li>
 <li><strong>其他设置（可选）</strong>：向导最后会问要不要现在设置后台保活、云端备份、推送、足迹。建议先把<a href="#background">后台保活</a>设好。</li>
 </ol>
@@ -75,22 +75,16 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
       {
         id: 'official', title: '官方服务', summary: '不用申请密钥，按用量扣点。',
         html: `
-<p>不想自己去各家平台申请密钥，也能用整理、问问和云端转写：按实际用量扣“点”，用多少扣多少。用自己密钥的不受影响，不打开就不会走官方服务、不会扣点。</p>
+<p>不想自己去各家平台申请密钥，也能用整理、问问和云端转写：涛声提供官方服务，按实际用量扣“点”，用多少扣多少。用自己密钥的不受影响，不打开就不会走官方服务、不会扣点。</p>
 <h3>在哪：设置 → 官方服务</h3>
-<ul>
-<li>能看剩余点数、每日用量和每一笔明细。</li>
-<li>目前通过兑换码开通：点「有兑换码？去兑换」。新手机能领体验点时会写明送多少。</li>
-<li>会员每 30 天发一次点数，当期没用完的清零；加量包永不过期，会员点数用完后再扣。</li>
-<li>每个商品下面写着“用于整理约多少分钟 · 用于转写+整理约多少分钟”，受语速、说话是否零碎、整理频率等影响，仅供参考，以点数明细为准。</li>
-<li>没有账号，不收集手机号。第一次充值后会提醒保存<strong>恢复码</strong>，换手机时用它把余额转过去。</li>
-</ul>
+<p>剩余点数和用量明细都在这里看。</p>
 <h3>怎么用</h3>
 <ul>
 <li>整理、问问：在 <span class="path">设置 → 整理 → 整理模型</span> 选“官方整理服务”。</li>
-<li>转写：默认仍是本机识别、不扣点；想更准可在 <span class="path">设置 → 记录 → 语音转写</span> 打开官方云端转写，并设每天最多扣多少点。</li>
-<li>只想兜底：用自己的密钥，勾选同意后，密钥出问题时才用点数顶上。</li>
+<li>转写：默认仍是本机识别、不扣点；想更准可在 <span class="path">设置 → 记录 → 语音转写</span> 打开官方云端转写。</li>
+<li>只想兜底：用自己的密钥，勾选同意后，密钥出问题时才用官方服务顶上。</li>
 </ul>
-<p>官方服务器只转发、不保存录音和文字，也不用于训练模型。维护、调价等公告会显示在首页，点“知道了”就不再出现。</p>`,
+<p>官方服务器只转发、不保存录音和文字，也不用于训练模型。`,
       },
       {
         id: 'background', title: '让它一直在后台', summary: '各品牌手机的保活设置，最影响体验的一步。',
@@ -279,7 +273,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <h3>Setup wizard (about 3 minutes)</h3>
 <ol>
 <li><strong>Permissions</strong>: microphone, notifications and battery whitelist, each explained before Android asks. The on-device transcription model (170–330 MB) downloads in the background; you’re warned on mobile data. On-device transcription is the default — free, and audio never leaves the phone.</li>
-<li><strong>Digest model</strong>: the default is the <a href="#official">official digest service</a> — no other sign-up, pay per use in credits; new phones may get trial credits, otherwise enter a redeem code. To use your own key, tap “I have my own LLM key” → “Get a DeepSeek key”, create and copy a key, and TaoSheng picks it up from the clipboard and tests it. You can skip this for now.</li>
+<li><strong>Digest model</strong>: the default is the <a href="#official">official digest service</a> — no other sign-up, pay per use in credits. To use your own key, tap “I have my own LLM key” → “Get a DeepSeek key”, create and copy a key, and TaoSheng picks it up from the clipboard and tests it. You can skip this for now.</li>
 <li><strong>Say something</strong>: once the model is ready, speak a sentence and see the transcript, events and todos appear.</li>
 <li><strong>Optional</strong>: keep-alive, backup, push and places. Set up <a href="#background">keep-alive</a> first.</li>
 </ol>
@@ -327,13 +321,11 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
       {
         id: 'official', title: 'Official service', summary: 'No API keys needed; pay per use in credits.',
         html: `
-<p>Use digest, Ask and cloud transcription without getting keys from any provider: you pay per use in credits. If you use your own keys, nothing changes — the official service is never used or charged unless you turn it on.</p>
+<p>Use digest, Ask and cloud transcription without getting keys from any provider: TaoSheng offers an official service, paid per use in credits. If you use your own keys, nothing changes — the official service is never used or charged unless you turn it on.</p>
 <ul>
-<li><span class="path">Settings → Official service</span> shows your balance, daily usage and every charge.</li>
-<li>For now it’s activated with a redeem code (“Have a code? Redeem”). New phones may get trial credits.</li>
-<li>Memberships grant credits every 30 days (unused credits expire at the end of the period); add-on packs never expire and are used after membership credits.</li>
-<li>Each product shows roughly how many minutes it covers for digesting, and for transcription plus digesting. These are estimates that vary with speaking pace and how often digests run; the ledger is authoritative.</li>
-<li>No account, no phone number. After your first top-up you’ll be asked to save a <strong>recovery code</strong> to move your balance to a new phone.</li>
+<li><span class="path">Settings → Official service</span> shows your balance and usage.</li>
+<li>Digest and Ask: pick “Official digest service” as the digest model. Cloud transcription is a separate switch; on-device transcription stays free.</li>
+<li>Fallback only: keep your own keys and opt in to use the official service only when they fail.</li>
 <li>The official server only relays your audio and text; it doesn’t store them or use them for training.</li>
 </ul>
 <p class="note">The official service is currently offered in the Chinese edition.</p>`,

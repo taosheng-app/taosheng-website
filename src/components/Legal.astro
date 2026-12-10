@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { legal } from '../data/legal';
+import { legalForSite } from '../data/site';
 import { type Lang } from '../data/i18n';
 interface Props { lang: Lang; doc: 'privacy' | 'terms' }
 const { lang, doc } = Astro.props;
@@ -10,6 +11,6 @@ const D = legal[doc][lang];
   <article class="wrap max-w-3xl pt-32 pb-28 sm:pt-40">
     <h1 class="text-[clamp(2.2rem,5vw,3.6rem)] font-bold tracking-[-0.03em]">{D.h1}</h1>
     <p class="mt-4 text-[14px] text-[var(--color-ink-3)]">{D.updated}</p>
-    <div class="prose-ts mt-12" set:html={D.html} />
+    <div class="prose-ts mt-12" set:html={legalForSite(D.html)} />
   </article>
 </Base>

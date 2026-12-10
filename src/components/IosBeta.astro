@@ -1,6 +1,7 @@
 ---
 // iPhone 版 TestFlight 公开内测入口：首页首屏和下载页共用
 import { type Lang } from '../data/i18n';
+import { IS_CC } from '../data/site';
 interface Props { lang: Lang; class?: string; style?: string }
 const { lang, class: cls, style } = Astro.props;
 const TESTFLIGHT = 'https://testflight.apple.com/join/q9xMS3Mg';
@@ -27,9 +28,9 @@ const T = lang === 'zh'
     {T.steps.map((s, i) => <li class="flex gap-2"><span class="tnum font-semibold text-[var(--color-accent-deep)]">{i + 1}</span>{s}</li>)}
   </ol>
   {T.tip && <p class="mt-2.5 text-[12.5px] leading-5 text-[var(--color-ink-3)]">{T.tip}</p>}
-  <p class="mt-1.5 text-[12.5px] leading-5 text-[var(--color-ink-3)]">
+  {!IS_CC && <p class="mt-1.5 text-[12.5px] leading-5 text-[var(--color-ink-3)]">
     {T.fb}<a href={WALL} target="_blank" rel="noopener" class="underline decoration-[var(--color-accent)]/40 underline-offset-4 hover:text-[var(--color-ink)]">wall.taosheng.app</a>
-  </p>
+  </p>}
 </div>
 
 <style>

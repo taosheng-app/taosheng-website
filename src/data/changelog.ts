@@ -7,6 +7,7 @@
  */
 import { readFile } from 'node:fs/promises';
 import { REPO } from './release';
+import { stripGithubLinks } from './site';
 
 export interface ChangeGroup {
   title: string;
@@ -45,11 +46,11 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 /** 行内格式：`代码`、**加粗**、#63 链到 Issue、@用户 链到 GitHub。先转义再加标签，不会注入 HTML。 */
 export function inline(s: string) {
-  return esc(s)
+  return stripGithubLinks(esc(s)
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^\w&/])#(\d{1,5})\b/g, `$1<a href="${REPO}/issues/$2" target="_blank" rel="noopener">#$2</a>`)
-    .replace(/(^|[^\w.])@([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))/g, '$1<a href="https://github.com/$2" target="_blank" rel="noopener">@$2</a>');
+    .replace(/(^|[^\w.])@([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))/g, '$1<a href="https://github.com/$2" target="_blank" rel="noopener">@$2</a>'));
 }
 
 const strip = (s: string) => s.replace(/\*\*|`/g, '');

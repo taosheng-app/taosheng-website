@@ -1,6 +1,6 @@
 import { getChangelog } from '../data/changelog';
 
-const SITE = 'https://taosheng.app';
+import { SITE } from '../data/site';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** 更新日志 RSS：最近 20 个正式版，正文是完整的分组条目。 */

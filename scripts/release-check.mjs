@@ -2,10 +2,11 @@
 /**
  * 部署工作流用：判断要不要重建官网，并在 App 发了新正式版时开一个“核对官网”Issue。
  *
- *   node scripts/release-check.mjs decide   # 写 need/version/new_release 到 $GITHUB_OUTPUT
+ *   node scripts/release-check.mjs decide   # 写 need/need_cc/version/new_release 到 $GITHUB_OUTPUT
  *   node scripts/release-check.mjs issue <version>
  *
  * 判断规则：GitHub 最新正式版或 CHANGELOG.md 顶部版本，和线上 /build.json 记录的不一样就重建。
+ * taosheng.app 和 taosheng.cc 分别比对（need / need_cc），哪边落后就补哪边。
  * 这样 App 一发版，最多一小时内官网的版本号、更新日志就跟上；没变化时不白跑部署。
  */
 import { appendFileSync } from 'node:fs';
@@ -13,6 +14,7 @@ import { execFileSync } from 'node:child_process';
 
 const APP_REPO = '0xCoach/TaoSheng';
 const SITE = 'https://taosheng.app';
+const SITE_CC = 'https://taosheng.cc';
 const RAW = `https://raw.githubusercontent.com/${APP_REPO}/main/CHANGELOG.md`;
 
 const out = (k, v) => {
@@ -36,16 +38,22 @@ async function latestRelease() {
 const changelogText = async () => (await get(RAW)).text();
 const topVersion = (md) => md.match(/^##\s+(\d+\.\d+\.\d+)\s/m)?.[1] ?? '';
 
+async function liveBuild(site) {
+  try { return await (await get(`${site}/build.json?t=${Date.now()}`, { cache: 'no-store' })).json(); } catch (e) {
+    console.log(`读不到 ${site}/build.json，按需要重建处理：`, e.message);
+    return {};
+  }
+}
+
 async function decide() {
   const [release, md] = await Promise.all([latestRelease(), changelogText()]);
   const log = topVersion(md);
-  let live = {};
-  try { live = await (await get(`${SITE}/build.json?t=${Date.now()}`, { cache: 'no-store' })).json(); } catch (e) {
-    console.log('读不到线上 build.json，按需要重建处理：', e.message);
-  }
-  console.log(`GitHub 最新版 ${release}，CHANGELOG 顶部 ${log}；线上 release=${live.release ?? '-'} changelog=${live.changelog ?? '-'}`);
+  const [live, liveCc] = await Promise.all([liveBuild(SITE), liveBuild(SITE_CC)]);
+  console.log(`GitHub 最新版 ${release}，CHANGELOG 顶部 ${log}；taosheng.app release=${live.release ?? '-'} changelog=${live.changelog ?? '-'}；taosheng.cc release=${liveCc.release ?? '-'} changelog=${liveCc.changelog ?? '-'}`);
+  // “核对官网”Issue 只按 taosheng.app 判断，免得 cc 站落后时重复开
   const newRelease = live.release !== undefined && live.release !== release;
   out('need', String(live.release !== release || live.changelog !== log));
+  out('need_cc', String(liveCc.release !== release || liveCc.changelog !== log));
   out('version', release);
   out('new_release', String(newRelease));
 }

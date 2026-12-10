@@ -4,6 +4,7 @@ import '@fontsource/instrument-serif/400.css';
 import '@fontsource/instrument-serif/400-italic.css';
 import { ui, pathFor, type Lang } from '../data/i18n';
 import { getRelease, mb, APK_DOWNLOAD, REPO } from '../data/release';
+import { IS_CC, SITE, HOST, ICP, ICP_LINK } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -15,7 +16,6 @@ interface Props {
 const { lang, path, title, description, stars = false } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'zh' ? 'en' : 'zh';
-const SITE = 'https://taosheng.app';
 const canonical = new URL(pathFor(lang, path), SITE).href;
 const alt = new URL(pathFor(other, path), SITE).href;
 const zhHref = new URL(pathFor('zh', path), SITE).href;
@@ -125,13 +125,13 @@ const f = t.footer;
           </a>
           <p class="mt-3 text-xs text-[var(--color-ink-3)] phase-dim" data-release-meta>{t.meta(r.version, mb(r.size))}</p>
         </div>
-        <div class="grid grid-cols-2 gap-8 text-sm sm:grid-cols-4">
+        <div class:list={['grid grid-cols-2 gap-8 text-sm', IS_CC ? 'sm:grid-cols-3' : 'sm:grid-cols-4']}>
           <div>
             <p class="mb-4 font-semibold phase-ink">{f.product}</p>
             <ul class="space-y-3 text-[var(--color-ink-2)] phase-dim">
               <li><a class="hover:text-[var(--color-accent)]" href={l('/download')}>{f.install}</a></li>
               <li><a class="hover:text-[var(--color-accent)]" href={l('/changelog')}>{f.changelog}</a></li>
-              <li><a class="hover:text-[var(--color-accent)]" href={`${REPO}/blob/main/docs/%E7%A1%AC%E4%BB%B6%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%8D%8F%E8%AE%AE%E9%80%82%E9%85%8D.md`} target="_blank" rel="noopener">{f.hardware}</a></li>
+              {!IS_CC && <li><a class="hover:text-[var(--color-accent)]" href={`${REPO}/blob/main/docs/%E7%A1%AC%E4%BB%B6%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%8D%8F%E8%AE%AE%E9%80%82%E9%85%8D.md`} target="_blank" rel="noopener">{f.hardware}</a></li>}
             </ul>
           </div>
           <div>
@@ -142,27 +142,29 @@ const f = t.footer;
               <li><a class="hover:text-[var(--color-accent)]" href={l('/about')}>{t.nav.about}</a></li>
             </ul>
           </div>
-          <div>
+          {!IS_CC && <div>
             <p class="mb-4 font-semibold phase-ink">{f.community}</p>
             <ul class="space-y-3 text-[var(--color-ink-2)] phase-dim">
               <li><a class="hover:text-[var(--color-accent)]" href={REPO} target="_blank" rel="noopener">{f.github}</a></li>
               <li><a class="hover:text-[var(--color-accent)]" href={`${REPO}/issues`} target="_blank" rel="noopener">{f.issues}</a></li>
               <li><a class="hover:text-[var(--color-accent)]" href={`${REPO}/stargazers`} target="_blank" rel="noopener">{f.star}</a></li>
             </ul>
-          </div>
+          </div>}
           <div>
             <p class="mb-4 font-semibold phase-ink">{f.legal}</p>
             <ul class="space-y-3 text-[var(--color-ink-2)] phase-dim">
               <li><a class="hover:text-[var(--color-accent)]" href={l('/privacy')}>{f.privacy}</a></li>
               <li><a class="hover:text-[var(--color-accent)]" href={l('/terms')}>{f.terms}</a></li>
-              <li><a class="hover:text-[var(--color-accent)]" href={`${REPO}/blob/main/LICENSE.md`} target="_blank" rel="noopener">{f.license}</a></li>
+              {!IS_CC && <li><a class="hover:text-[var(--color-accent)]" href={`${REPO}/blob/main/LICENSE.md`} target="_blank" rel="noopener">{f.license}</a></li>}
             </ul>
           </div>
         </div>
       </div>
       <div class="wrap flex flex-col gap-2 border-t py-6 text-xs text-[var(--color-ink-3)] sm:flex-row sm:justify-between phase-line phase-dim" style="border-color:var(--color-line)">
         <span>© 2026 TaoSheng · {f.bottom}</span>
-        <span>taosheng.app</span>
+        {IS_CC
+          ? <span class="flex flex-wrap gap-x-4"><span>{HOST}</span><a class="hover:text-[var(--color-accent)]" href={ICP_LINK} target="_blank" rel="noopener">{ICP}</a></span>
+          : <span>{HOST}</span>}
       </div>
     </footer>
 

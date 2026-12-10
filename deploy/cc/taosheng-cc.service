@@ -1,0 +1,21 @@
+[Unit]
+Description=taosheng.cc 小服务（下载跳转、版本查询、下载计数汇总）
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=taosheng-cc
+EnvironmentFile=/etc/taosheng-cc.env
+ExecStart=/usr/bin/python3.11 /opt/taosheng-cc/ccsvc.py
+Restart=always
+RestartSec=5
+StateDirectory=taosheng-cc
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ReadWritePaths=/var/lib/taosheng-cc
+
+[Install]
+WantedBy=multi-user.target

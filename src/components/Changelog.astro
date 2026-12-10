@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { pathFor, type Lang } from '../data/i18n';
 import { getChangelog } from '../data/changelog';
 import { REPO, releaseDate } from '../data/release';
+import { IS_CC } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const zh = lang === 'zh';
@@ -15,7 +16,7 @@ const T = zh
       eyebrow: '更新日志', h1: '每一版改了什么',
       lead: '涛声差不多每天发一版。App 会自动检查更新，在后台下好再提醒你装；App 里也能回看：设置 → 通用 → 版本更新。',
       rss: 'RSS 订阅', releases: 'GitHub Releases', versions: '版本', newest: '最新', more: (n: number) => `展开全部 ${n} 项改动`, less: '收起',
-      empty: '暂时读不到更新日志，请到 GitHub 查看。',
+      empty: '暂时读不到更新日志，请到 GitHub 查看。', emptyCc: '暂时读不到更新日志，请稍后再来。',
     }
   : {
       title: 'Changelog — TaoSheng',
@@ -23,7 +24,7 @@ const T = zh
       eyebrow: 'Changelog', h1: 'What changed, release by release',
       lead: 'TaoSheng ships almost daily, and the app updates itself in the background. Release notes are written in Chinese; each entry below links to the full notes.',
       rss: 'RSS (Chinese)', releases: 'GitHub Releases', versions: 'Versions', newest: 'Latest', more: () => 'Full notes (Chinese) →', less: '',
-      empty: 'The changelog is unavailable right now. See GitHub instead.',
+      empty: 'The changelog is unavailable right now. See GitHub instead.', emptyCc: 'The changelog is unavailable right now. Please check back later.',
     };
 const count = (e: (typeof entries)[number]) => e.groups.reduce((n, g) => n + g.items.length, 0);
 const date = (d: string) => (zh ? d : releaseDate(`${d}T12:00:00+08:00`, 'en'));
@@ -41,7 +42,7 @@ const date = (d: string) => (zh ? d : releaseDate(`${d}T12:00:00+08:00`, 'en'));
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="19" r="2.5"/><path d="M3 10.5a10.5 10.5 0 0 1 10.5 10.5h-3A7.5 7.5 0 0 0 3 13.5zM3 3.5A17.5 17.5 0 0 1 20.5 21h-3A14.5 14.5 0 0 0 3 6.5z"/></svg>
           {T.rss}
         </a>
-        <a class="cl-link" href={`${REPO}/releases`} target="_blank" rel="noopener">{T.releases} ↗</a>
+        {!IS_CC && <a class="cl-link" href={`${REPO}/releases`} target="_blank" rel="noopener">{T.releases} ↗</a>}
       </p>
     </div>
   </section>
@@ -61,7 +62,7 @@ const date = (d: string) => (zh ? d : releaseDate(`${d}T12:00:00+08:00`, 'en'));
 
       <div class="min-w-0 max-w-3xl">
         {entries.length === 0 && (
-          <p class="rounded-[20px] bg-white p-6 text-[15px]">{T.empty} <a class="cl-link" href={`${REPO}/blob/main/CHANGELOG.md`} target="_blank" rel="noopener">CHANGELOG.md ↗</a></p>
+          <p class="rounded-[20px] bg-white p-6 text-[15px]">{IS_CC ? T.emptyCc : T.empty} {!IS_CC && <a class="cl-link" href={`${REPO}/blob/main/CHANGELOG.md`} target="_blank" rel="noopener">CHANGELOG.md ↗</a>}</p>
         )}
         {entries.map((e, i) => (
           <article id={`v${e.version}`} class="entry" data-entry={e.version}>
