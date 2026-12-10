@@ -34,7 +34,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <p>不用另外设置，涛声每晚会自动备份到手机的 Download（下载）/TaoSheng 文件夹。换手机的老用户：在向导第一页点「换手机了？从备份恢复」；同一台手机重装的，看<a href="#sync">找回以前的备份</a>。</p>
 <h3>四个页面各管什么</h3>
 <table>
-<tr><th>今天</th><td>收音状态、今日节奏、待确认的事、按时间排好的事件；放大镜可以搜原话和事件。</td></tr>
+<tr><th>今天</th><td>收音状态、今日节奏、待确认的事、按时间排好的事件；时间线标题可以切到“原话”，转写完就能看，不用等整理；放大镜可以搜原话和事件。</td></tr>
 <tr><th>问问</th><td>打字提问，“这周我答应了哪些事？”，答案带原话出处；睡眠、足迹、屏幕使用、通话也能问。</td></tr>
 <tr><th>记忆</th><td>按天的回顾、关键信息、重点 ★、灵感和技能卡片。</td></tr>
 <tr><th>待办</th><td>待确认 / 进行中 / 已完成；左滑标重点，右滑删除。</td></tr>
@@ -138,6 +138,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <ul>
 <li>官方技能：会议速记、收工打卡、每周回顾、情绪日记，以及新加的<strong>课堂笔记</strong>（上课时整理主题、要点，布置的作业进待办；默认关闭，需要时打开）。</li>
 <li>每个技能都能改要求、复制一份改成自己的，也能新建；改之前可以先试跑看效果。</li>
+<li>会议速记只看整理标成“会议”的时段，聊天、看视频不会被当成会议；资料和上次一样时不会重复出卡。</li>
 <li>“说完自动识别”的技能（如会议速记）可以设<strong>推送时段</strong>，例如只在 8:00–22:00 推送；时段外出的卡照样进时间线，到点合成一条通知。定时技能的时间就是推送时间。</li>
 <li>技能卡可以编辑：打开卡片点「编辑」，每一项（原话引用除外）都能改，改错了可以“恢复原稿”。改过的卡重新生成时会另出一张新卡，不覆盖。</li>
 <li><strong>我的整理规则</strong>：在整理技能的「基础」里，一行一条补充自己的口径，比如“客户约的回电都算待办”。官方规则照常生效，冲突时以你写的为准；日常整理、重新整理和专题都会照着提，只影响以后的整理。</li>
@@ -152,7 +153,8 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <li>同一件事已经在待办里（包括近期忽略过的），整理时不会重复新建；截止时间不同的仍然分开。</li>
 <li>点开待办可以改内容、“和谁”和截止时间。长按待办可以多选，把重复的几条合并为一条。</li>
 <li>手动添加：通知栏、长按桌面图标或小组件，随口说一句就能加。</li>
-<li>待办页有周 / 月日历视图，过期的可以一键改到今天；也能一键加到手机日历。</li>
+<li>待办页有周 / 月日历视图，过期的可以一键改到今天。</li>
+<li><strong>加到手机日历</strong>：长按多选几条点「加入日历」，或在周视图里把这一周有日子的待办一次排进日历。可以换日历、当场给没日子的定个日子，加完 6 秒内可以撤销。之后在涛声里改时间或完成，日历里那条不跟着变。</li>
 <li><strong>强提醒</strong>：给待办设具体的时间点，打开强提醒后到点会持续响铃震动，锁屏整屏提醒，直到你回应。第一次设置时，涛声会列出需要打开的系统功能，照着打开即可。</li>
 </ul>`,
       },
@@ -296,7 +298,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <p>TaoSheng backs up every night to Download/TaoSheng on your phone, no setup needed. Switching phones? Tap “Restore from backup” on the wizard’s first page. Reinstalled on the same phone? See <a href="#sync">Backup</a>.</p>
 <h3>The four tabs</h3>
 <table>
-<tr><th>Today</th><td>Listening status, the day’s rhythm, things to confirm and the timeline. The magnifier searches lines and events.</td></tr>
+<tr><th>Today</th><td>Listening status, the day’s rhythm, things to confirm and the timeline. Switch the timeline title to “Lines” to read transcripts as soon as they are ready, before they are organized. The magnifier searches lines and events.</td></tr>
 <tr><th>Ask</th><td>Type a question like “What did I promise this week?” Answers cite the original lines. Sleep, places, screen time and calls are searchable too.</td></tr>
 <tr><th>Memory</th><td>Daily reviews, key facts, starred items, ideas and skill cards.</td></tr>
 <tr><th>Todo</th><td>To confirm / doing / done. Swipe left to star, right to delete.</td></tr>
@@ -393,6 +395,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <ul>
 <li>Built-in skills: meeting notes, end-of-day check-in, weekly review, mood diary, and the new <strong>class notes</strong> (topics and key points from a class, homework goes to todos; off by default).</li>
 <li>Edit a skill’s instructions, copy it into your own version, or create one; try it on real data before saving.</li>
+<li>Meeting notes only look at stretches the digest labels as a meeting, so chats and videos are not written up as meetings; unchanged input does not produce a repeat card.</li>
 <li>Skills that run after each digest (like meeting notes) can have a <strong>push window</strong>, e.g. 8:00–22:00. Cards made outside it still appear in the timeline and are sent as one notification when the window opens.</li>
 <li>Cards are editable: open one and tap “Edit”. Every field except quotes can be changed, with “Restore original” to undo. Re-generating creates a new card instead of overwriting an edited one.</li>
 <li><strong>My digest rules</strong>: under “Basics” in Skills, add your own rules one per line, such as “callbacks clients ask for are todos”. The built-in rules still apply, and yours win when they conflict. Daily digests, re-digests and topics all follow them; only future digests change.</li>
@@ -407,7 +410,8 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <li>If the same thing is already a todo (or one you recently ignored), it isn’t added again; different due times stay separate.</li>
 <li>Open a todo to edit its text, “with whom” and due time. Long-press to select several and merge duplicates into one.</li>
 <li>Add by voice from the notification, a long-press on the app icon, or the widget.</li>
-<li>Week/month calendar views; move overdue items to today in one tap; add to your phone calendar.</li>
+<li>Week/month calendar views; move overdue items to today in one tap.</li>
+<li><strong>Add to phone calendar</strong>: long-press to select several to-dos and tap “Add to calendar”, or schedule a whole week from the week view. Pick the calendar, give undated items a day on the spot, and undo within 6 seconds. Later edits in TaoSheng do not change the calendar entry.</li>
 <li><strong>Alarm reminders</strong> ring and vibrate full-screen on the lock screen until you respond. The app lists the system switches needed the first time.</li>
 </ul>`,
       },

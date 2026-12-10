@@ -74,7 +74,7 @@ export const home = {
       lead: '除了从对话里自动摘出来的，自己想起的事也只要说一句。排进日历，到点用闹钟的力度叫你。',
       tiles: [
         { t: '桌面一键加待办', d: '点小组件上的“加待办”，不用打开涛声，直接说“明天下午三点给张总回电话，周五前把报销单交了”。几件事一起说，自动拆成几条。' },
-        { t: '日历里看进行中', d: '一周一条，小点表示事情多少，红点是过期，虚线圈是待确认；点月份展开整月。过期的一键改到今天，也能加到手机日历。' },
+        { t: '日历里看进行中', d: '一周一条，小点表示事情多少，红点是过期，虚线圈是待确认；点月份展开整月。过期的一键改到今天，也能多选一次排进手机日历。' },
         { t: '闹钟级强提醒', d: '到点持续响铃震动，锁屏也整屏弹出，直到你回应。按音量键 5 分钟后再响，按电源键就不再响。' },
       ],
       widget: { status: '正在聆听', sub: '只在有人说话时录音', btns: ['加待办', '记一下', '开专题', '暂停'], sheet: '说一下要做的事', sheetSub: '几件事一起说也行，说完点“说完了”', said: '明天下午三点给张总回电话，周五前把报销单交了', done: '说完了', time: '9:41', date: '11月21日 星期五' },
@@ -224,7 +224,7 @@ export const home = {
       lead: 'Besides what it picks up from conversations, anything you remember yourself takes one sentence. It goes on the calendar, and rings like an alarm when it’s due.',
       tiles: [
         { t: 'One tap from the home screen', d: 'Tap “Todo” on the widget and just say “call Zhang back tomorrow at 3, hand in the expense report by Friday” — no need to open the app. Several things at once become separate todos.' },
-        { t: 'A calendar for what’s in progress', d: 'One week at a glance: dots for how much is on, red for overdue, a ring for unconfirmed. Tap the month for the full view, move overdue items to today in one tap, or add them to your phone calendar.' },
+        { t: 'A calendar for what’s in progress', d: 'One week at a glance: dots for how much is on, red for overdue, a ring for unconfirmed. Tap the month for the full view, move overdue items to today in one tap, or add several to your phone calendar at once.' },
         { t: 'Alarm-grade reminders', d: 'When it’s due, it rings and vibrates full screen, even on the lock screen, until you respond. Volume key for five more minutes, power key to stop.' },
       ],
       widget: { status: 'Listening', sub: 'Records only when someone speaks', btns: ['Todo', 'Mark', 'Topic', 'Pause'], sheet: 'Say what you need to do', sheetSub: 'Several things at once is fine. Tap “Done” when finished.', said: 'Call Zhang back tomorrow at 3, hand in the expense report by Friday', done: 'Done', time: '9:41', date: 'Friday, Nov 21' },
