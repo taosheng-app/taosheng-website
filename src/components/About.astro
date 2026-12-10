@@ -10,15 +10,15 @@ const zh = lang === 'zh';
 const people = ['ethansunqing', 'JunWeiUp', 'SoukNow', 'sheacoding', 'feitian124', 'xhp1211'];
 const T = zh
   ? {
-      title: '关于涛声 · TaoSheng', desc: '为什么做涛声，它是怎么被 AI 写出来的，设计原则，以及怎么联系我们。',
+      title: '关于涛声 · TaoSheng', desc: '为什么做涛声，它是怎么开发的，设计原则，以及怎么联系我们。',
       h1: '每天你说几千句话，还记得几句？',
       story: [
         '开会时答应的事，转头就忘；朋友随口说的电话号码、约好的时间，过两天想不起来；灵感说过好几次，从来没记下来。',
         '市面上的方案，要么得买录音硬件，要么把你的声音全部传到别人的服务器上。',
         '涛声的思路很简单：手机本来就随身，麦克风本来就在。让它安安静静地在后台听，有人说话才录；隔一阵子统一转成文字，认出是谁说的，再交给大模型整理成一件件事。你需要时，打字问一句就能找回来。'
       ],
-      aiT: '一个 AI 写出来的 App',
-      ai: '涛声的代码几乎全部由 AI 完成：Claude 负责架构、接口约定和全部界面，Codex 负责录音、转写、数据库、推送、备份等底层。人只做一件事——提需求、在手机上实测、说哪里不对。近两百张任务卡和交付说明都公开在仓库里，连踩过的坑也在。',
+      aiT: '人做架构与产品，AI 负责实现',
+      ai: '涛声由作者主导产品规划、功能设计和整体架构，开发过程中使用 AI 工具辅助代码实现：作者定需求、定架构和接口约定，在真机上实测、把关；AI 按任务卡写代码并交付说明。两百多张任务卡和每一张的交付说明都公开在仓库里，连踩过的坑也在。',
       aiLink: '看看任务卡',
       principlesT: '设计原则',
       principles: [
@@ -44,15 +44,15 @@ const T = zh
       license: '从 0.4.0 起，涛声源码按 FSL-1.1-MIT 公开：个人、学习、研究和公司内部使用都不受影响；不允许拿去做与涛声竞争的商业产品或服务。每个版本发布满两年，自动转为 MIT。0.3.1 及之前的版本永远是 MIT。',
     }
   : {
-      title: 'About — TaoSheng', desc: 'Why TaoSheng exists, how AI built it, its design principles, and how to reach us.',
+      title: 'About — TaoSheng', desc: 'Why TaoSheng exists, how it is built, its design principles, and how to reach us.',
       h1: 'You say thousands of sentences a day. How many do you remember?',
       story: [
         'You promise something in a meeting and forget it by the elevator. A friend mentions a number or a time and two days later it’s gone. An idea comes up again and again and never gets written down.',
         'The existing options either want you to buy a recorder or upload all your audio to someone else’s server.',
         'TaoSheng’s idea is simple: your phone is always with you, and it already has a microphone. Let it listen quietly, record only when someone speaks, transcribe in batches, work out who said what, and let an LLM turn it into things you can find later.'
       ],
-      aiT: 'An app written by AI',
-      ai: 'Almost all of TaoSheng’s code was written by AI: Claude on architecture, interfaces and every screen; Codex on capture, transcription, storage, push and backup. The human files requests, tests on a real phone and says what’s wrong. Nearly two hundred task cards and delivery notes are public in the repository — mistakes included.',
+      aiT: 'Human-led design, AI-assisted code',
+      ai: 'The author leads TaoSheng’s product planning, feature design and overall architecture, with AI tools assisting in code implementation: the author sets requirements, architecture and interfaces, tests on a real phone and signs off; AI writes code from task cards and delivers notes. More than two hundred task cards and their delivery notes are public in the repository — pitfalls included.',
       aiLink: 'Read the task cards',
       principlesT: 'Principles',
       principles: [
@@ -95,9 +95,9 @@ const T = zh
         <div>
           <p class="text-[16px] leading-8 text-white/70">{T.ai}</p>
           <div class="mt-8 flex flex-wrap gap-3 font-mono text-[13px]">
-            <span class="rounded-full bg-white/10 px-4 py-2">Claude · {zh ? '架构与界面' : 'architecture & UI'}</span>
-            <span class="rounded-full bg-white/10 px-4 py-2">Codex · {zh ? '底层' : 'internals'}</span>
-            <span class="rounded-full bg-[var(--color-accent)] px-4 py-2 text-white">{zh ? '人 · 实测与把关' : 'Human · testing & taste'}</span>
+            <span class="rounded-full bg-[var(--color-accent)] px-4 py-2 text-white">{zh ? '作者 · 产品与架构' : 'Author · product & architecture'}</span>
+            <span class="rounded-full bg-[var(--color-accent)] px-4 py-2 text-white">{zh ? '作者 · 实测与把关' : 'Author · testing & sign-off'}</span>
+            <span class="rounded-full bg-white/10 px-4 py-2">{zh ? 'AI · 代码实现' : 'AI · implementation'}</span>
           </div>
           {!IS_CC && <a href={`${REPO}/tree/main/docs/%E4%BB%BB%E5%8A%A1%E5%8D%A1`} target="_blank" rel="noopener" class="mt-8 inline-block text-[14px] text-white/70 underline decoration-white/30 underline-offset-4 hover:text-white">{T.aiLink} →</a>}
         </div>
