@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import { type Lang } from '../data/i18n';
 import { REPO } from '../data/release';
-import { IS_CC } from '../data/site';
+import { IS_CC, CONTACT_EMAIL } from '../data/site';
+const MAILTO = `mailto:${CONTACT_EMAIL}`;
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const zh = lang === 'zh';
@@ -31,6 +32,10 @@ const T = zh
         ['反馈问题', '闪退、后台被杀、功能建议，都可以提 Issue。附上手机型号和系统版本，定位会快很多。', `${REPO}/issues/new`, '提交 Issue'],
         ['硬件接入', '有录音豆、录音卡或吊坠想接入？欢迎提供协议资料、SDK 和测试样机。', `${REPO}/blob/main/docs/%E7%A1%AC%E4%BB%B6%E6%8E%A5%E5%85%A5%E4%B8%8E%E5%8D%8F%E8%AE%AE%E9%80%82%E9%85%8D.md`, '接入指南'],
         ['参与贡献', '欢迎提交 PR。第一次提交时，机器人会请你签署贡献者许可协议（CLA）。', `${REPO}/pulls`, '查看 PR'],
+      ],
+      contactCc: [
+        ['反馈问题', '闪退、后台被杀、功能建议，都可以发邮件。附上手机型号和系统版本，定位会快很多。', MAILTO, CONTACT_EMAIL],
+        ['硬件接入', '有录音豆、录音卡或吊坠想接入？欢迎发邮件，提供协议资料、SDK 和测试样机。', MAILTO, CONTACT_EMAIL],
       ],
       reply: '项目由个人维护，回复可能不及时，谢谢理解。',
       thanksT: '致谢',
@@ -61,6 +66,10 @@ const T = zh
         ['Report a problem', 'Crashes, background kills, feature ideas — open an issue with your phone model and Android version.', `${REPO}/issues/new`, 'Open an issue'],
         ['Hardware', 'Have a recorder or pendant to integrate? Protocol docs, SDKs and test units are welcome.', `${REPO}/tree/main/docs/taoecho`, 'Integration spec'],
         ['Contribute', 'Pull requests welcome. You’ll be asked to sign the CLA on your first one.', `${REPO}/pulls`, 'Pull requests'],
+      ],
+      contactCc: [
+        ['Report a problem', 'Crashes, background kills, feature ideas — email us with your phone model and Android version.', MAILTO, CONTACT_EMAIL],
+        ['Hardware', 'Have a recorder or pendant to integrate? Email us with protocol docs, SDKs or test units.', MAILTO, CONTACT_EMAIL],
       ],
       reply: 'TaoSheng is maintained by one person, so replies may take a while.',
       thanksT: 'Thanks',
@@ -110,12 +119,12 @@ const T = zh
     </div>
   </section>
 
-  {!IS_CC && <section id="contact" class="scroll-mt-24 py-16">
+  <section id="contact" class="scroll-mt-24 py-16">
     <div class="wrap">
       <h2 class="h2 reveal">{T.contactT}</h2>
-      <div class="mt-12 grid gap-4 md:grid-cols-3">
-        {T.contact.map(([t, d, href, cta], i) => (
-          <a href={href} target="_blank" rel="noopener" class="reveal group flex flex-col rounded-[26px] bg-white p-7 transition-transform duration-500 hover:-translate-y-1" style={`--d:${i * 60}ms`}>
+      <div class:list={['mt-12 grid gap-4', IS_CC ? 'md:grid-cols-2' : 'md:grid-cols-3']}>
+        {(IS_CC ? T.contactCc : T.contact).map(([t, d, href, cta], i) => (
+          <a href={href} target={href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener" class="reveal group flex flex-col rounded-[26px] bg-white p-7 transition-transform duration-500 hover:-translate-y-1" style={`--d:${i * 60}ms`}>
             <p class="text-[19px] font-bold">{t}</p>
             <p class="mt-3 flex-1 text-[14.5px] leading-7 text-[var(--color-ink-2)]">{d}</p>
             <span class="mt-6 text-[14px] font-semibold text-[var(--color-accent-deep)]">{cta} <span class="inline-block transition-transform group-hover:translate-x-1">→</span></span>
@@ -124,7 +133,7 @@ const T = zh
       </div>
       <p class="reveal mt-6 text-[14px] text-[var(--color-ink-3)]">{T.reply}</p>
     </div>
-  </section>}
+  </section>
 
   <section class="py-16 pb-28">
     <div class="wrap grid gap-14 lg:grid-cols-2">

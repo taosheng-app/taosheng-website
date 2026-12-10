@@ -4,7 +4,7 @@
  */
 export interface Chapter { id: string; title: string; summary: string; html: string }
 
-export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: string; toc: string; help: string; helpBody: string; chapters: Chapter[] }> = {
+export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: string; toc: string; help: string; helpBody: string; helpBodyCc: string; chapters: Chapter[] }> = {
   zh: {
     title: '新手指南 · 涛声 TaoSheng',
     desc: '涛声使用手册：安装与开箱、转写和大模型怎么选、官方服务、后台保活、声纹认人、专题录音、整理技能、待办提醒、寻物、位置足迹、夜间睡眠、通话录音、推送备份与智能体。',
@@ -12,6 +12,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
     toc: '目录',
     help: '还是没弄明白？',
     helpBody: '在 设置 → 通用 → 高级诊断 导出问题记录，到 GitHub 提一个 Issue，写上手机型号和系统版本。',
+    helpBodyCc: '在 设置 → 通用 → 高级诊断 导出问题记录，发邮件给我们，写上手机型号和系统版本。',
     chapters: [
       {
         id: 'start', title: '安装与开箱', summary: '下载、安装，跟着向导 3 分钟走完。',
@@ -259,6 +260,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
     toc: 'Contents',
     help: 'Still stuck?',
     helpBody: 'Export a diagnostic log from Settings → General → Diagnostics and open a GitHub issue with your phone model and Android version.',
+    helpBodyCc: 'Export a diagnostic log from Settings → General → Diagnostics and email it to us with your phone model and Android version.',
     chapters: [
       {
         id: 'start', title: 'Install & first run', summary: 'Download, install, and finish the wizard in three minutes.',

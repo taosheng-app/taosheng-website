@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { guide } from '../data/guide';
 import { type Lang } from '../data/i18n';
 import { REPO } from '../data/release';
-import { IS_CC } from '../data/site';
+import { IS_CC, CONTACT_EMAIL } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const G = guide[lang];
@@ -45,11 +45,12 @@ const G = guide[lang];
             <div class="prose-ts mt-8" set:html={c.html} />
           </article>
         ))}
-        {!IS_CC && <div class="mt-16 rounded-[28px] bg-[var(--color-ink)] p-8 text-white sm:p-10">
+        <div class="mt-16 rounded-[28px] bg-[var(--color-ink)] p-8 text-white sm:p-10">
           <p class="text-xl font-semibold">{G.help}</p>
-          <p class="mt-3 max-w-xl text-[15px] leading-7 text-white/65">{G.helpBody}</p>
+          <p class="mt-3 max-w-xl text-[15px] leading-7 text-white/65">{IS_CC ? G.helpBodyCc : G.helpBody}</p>
           {!IS_CC && <a href={`${REPO}/issues/new`} target="_blank" rel="noopener" class="btn btn-accent mt-6 h-12 px-6 text-[15px]">{lang === 'zh' ? '提一个 Issue' : 'Open an issue'} →</a>}
-        </div>}
+          {IS_CC && <a href={`mailto:${CONTACT_EMAIL}`} class="btn btn-accent mt-6 h-12 px-6 text-[15px]">{CONTACT_EMAIL} →</a>}
+        </div>
       </div>
     </div>
   </section>
