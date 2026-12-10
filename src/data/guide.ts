@@ -35,11 +35,11 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <h3>四个页面各管什么</h3>
 <table>
 <tr><th>今天</th><td>收音状态、今日节奏、待确认的事、按时间排好的事件；放大镜可以搜原话和事件。</td></tr>
-<tr><th>问问</th><td>打字提问，“这周我答应了哪些事？”，答案带原话出处。</td></tr>
+<tr><th>问问</th><td>打字提问，“这周我答应了哪些事？”，答案带原话出处；睡眠、足迹、屏幕使用、通话也能问。</td></tr>
 <tr><th>记忆</th><td>按天的回顾、关键信息、重点 ★、灵感和技能卡片。</td></tr>
 <tr><th>待办</th><td>待确认 / 进行中 / 已完成；左滑标重点，右滑删除。</td></tr>
 </table>
-<p>设置页最上方是 <span class="path">官方服务</span>，显示剩余点数。下面分四组：<span class="path">记录</span>（录音管理、外接设备、语音转写、人物声纹）、<span class="path">整理</span>（整理模型、整理技能、推送通道）、<span class="path">线索</span>（环境声音、屏幕时间、位置足迹、夜间睡眠）、<span class="path">通用</span>（备份恢复、版本更新、高级诊断、关于涛声）。设置页顶部可以直接搜，比如搜“耗电”“不录”。</p>`,
+<p>设置页最上方是 <span class="path">官方服务</span>，显示剩余点数。下面分四组：<span class="path">记录</span>（录音管理、外放声音、外接设备、语音转写、人物声纹）、<span class="path">整理</span>（整理模型、整理技能、推送通道）、<span class="path">线索</span>（环境声音、屏幕时间、位置足迹、夜间睡眠）、<span class="path">通用</span>（备份恢复、版本更新、高级诊断、关于涛声）。设置页顶部可以直接搜，比如搜“耗电”“不录”。</p>`,
       },
       {
         id: 'models', title: '转写和大模型怎么选', summary: '本地还是云端？哪家模型？一张表说清。',
@@ -54,6 +54,8 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <tr><th>阿里百炼千问</th><td>多人对话多，需要服务端直接区分说话人。</td></tr>
 <tr><th>自定义接口</th><td>有自己的转写服务。支持 OpenAI 兼容接口，可逐句返回时间和说话人。</td></tr>
 </table>
+<h3>外放声音：设置 → 记录 → 外放声音</h3>
+<p>手机自己放音乐、视频时怎么处理，分四档：不录音 / 不转写 / 不整理 / 照常记录，页面上的对比表写明每档做到哪一步。默认照常记录：你说的话不会漏掉，节目内容归为灰色的“媒体”，不进待办。也可以给任意 App 单独设，比如刷视频多的 App 设成不录音，省电也省转写。戴耳机或连蓝牙播放不受影响。</p>
 <h3>大模型：设置 → 整理 → 整理模型</h3>
 <ul>
 <li>不想申请密钥：选 <a href="#official">官方整理服务</a>，按实际用量扣点。也可以只在自己的密钥出问题时用点数兜底（需要你勾选同意，默认不开）。</li>
@@ -61,8 +63,9 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <li>内置豆包、通义、Kimi、智谱等十多家服务商，一键切换，可查余额、低额提醒。</li>
 <li>任意 OpenAI 兼容接口都能填，支持自定义请求头（内置 OpenCode Go），也支持局域网自建模型。</li>
 <li>配置多个模型时，主模型断网、宕机或欠费，会自动切到备用模型。</li>
-<li>「整理前先思考」默认打开：待办少而准，不会把想法、闲聊或别人的事提成一堆待办。用自己密钥时费用约为不开时的 2～3 倍，整理也会慢一些，想关可以在 <span class="path">设置 → 整理 → 整理模型</span> 里关掉。官方整理服务固定先思考。</li>
+<li>「整理前先思考」默认打开：待办少而准，不会把想法、闲聊或别人的事提成一堆待办。用自己密钥时费用约为不开时的 2～3 倍，整理也会慢一些，想关可以在 <span class="path">设置 → 整理 → 整理模型</span> 里关掉。</li>
 <li>思考模型、慢模型也能用：边生成边接收，太久没动静会自动把一批切小。</li>
+<li>用自己的密钥时可以「测试连接」，最近的失败会写明原因和处理办法；整理模型页的「整理体检」显示每个模型最近漏行、没标题、格式失败的次数。</li>
 </ul>
 <blockquote>想全程不出自己的设备：转写选本地，整理填局域网自建模型的地址。</blockquote>
 <h3>整理错了怎么改</h3>
@@ -71,6 +74,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <li>人名认错了：点人名改，可以选“当天所有事件”一起改，或“只改这一件事”。</li>
 <li>改过原话后，事件上会一直显示“原话已改 · 重新整理”，点一下按新原话重新整理；不需要可以关掉标记。</li>
 <li>你改过的内容，以后重新整理也不会被覆盖。</li>
+<li>灵感、关键信息、决定、知识等每一类都能删：点开一条点「删除」，长按多选一次删好几条，或像待办一样右滑两次。只删这一条，那件事和原话都还在。</li>
 </ul>`,
       },
       {
@@ -121,6 +125,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <ol>
 <li>今天页顶部的橙色主卡上点 <strong>◉ 专题</strong>，选类型：会议、培训、通话·访谈、口播稿。</li>
 <li>录音期间边开边整理，每 10 分钟一块；结束后很快出纪要，认不出参会人也能出。</li>
+<li>纪要里，摘要和结论概括整场；要点按半小时分段，每段 3～5 条并附一句概括，点段标题展开或收起。行动项只收有人答应或被指派的事，决定只收明确定下的事。</li>
 <li>听到要紧处点「📍记一下」，前后的内容会整理得更细，重点原声保留。</li>
 <li>主卡上可以暂停 / 继续，也可以预约开始时间；忘了开，可以事后补选一段时间。</li>
 </ol>
@@ -135,13 +140,15 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <li>每个技能都能改要求、复制一份改成自己的，也能新建；改之前可以先试跑看效果。</li>
 <li>“说完自动识别”的技能（如会议速记）可以设<strong>推送时段</strong>，例如只在 8:00–22:00 推送；时段外出的卡照样进时间线，到点合成一条通知。定时技能的时间就是推送时间。</li>
 <li>技能卡可以编辑：打开卡片点「编辑」，每一项（原话引用除外）都能改，改错了可以“恢复原稿”。改过的卡重新生成时会另出一张新卡，不覆盖。</li>
+<li><strong>我的整理规则</strong>：在整理技能的「基础」里，一行一条补充自己的口径，比如“客户约的回电都算待办”。官方规则照常生效，冲突时以你写的为准；日常整理、重新整理和专题都会照着提，只影响以后的整理。</li>
 </ul>`,
       },
       {
         id: 'todo', title: '待办与提醒', summary: '自动摘待办、语音加待办、闹钟级强提醒。',
         html: `
 <ul>
-<li>原话里答应的事会自动变成待办，先放在「待确认」，点接受或忽略。说一句“发了”，相关待办会自动完成。</li>
+<li>你自己要做的事（包括答应别人的）会自动变成待办，先放在「待确认」，点接受或忽略；别人答应你的、明确交给别人去做的不算。认不出是谁说的话也会放进「待确认」，由你决定留不留。说一句“发了”，相关待办会自动完成。</li>
+<li>自动整理不生成备忘：要提醒自己做的事记成待办，号码、金额等记成关键信息。</li>
 <li>同一件事已经在待办里（包括近期忽略过的），整理时不会重复新建；截止时间不同的仍然分开。</li>
 <li>点开待办可以改内容、“和谁”和截止时间。长按待办可以多选，把重复的几条合并为一条。</li>
 <li>手动添加：通知栏、长按桌面图标或小组件，随口说一句就能加。</li>
@@ -208,6 +215,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <li>拿不准的声音最多问你 3 段“是 / 不是”，越用越准。</li>
 <li>睡前标上“侧睡”“开了加湿器”等情况，几晚后就能对比；每周一有周报。</li>
 <li>可以按 7 / 30 / 90 天生成带图表的“给医生的一页”PDF。</li>
+<li>想把声音存下来：在 <span class="path">设置 → 记录 → 录音管理 → 录音包</span> 导出时勾选「附上睡眠声音」，鼾声、咳嗽等片段按事件命名，放在“睡眠声音”文件夹。</li>
 </ul>
 <blockquote>由手机录音自动统计，仅供参考，不是医疗检查。</blockquote>`,
       },
@@ -234,7 +242,12 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
         id: 'sync', title: '推送、备份与智能体', summary: '把记忆送到你常用的地方，换手机不丢。',
         html: `
 <h3>推送通道：设置 → 整理 → 推送通道</h3>
-<p>支持 PushPlus、企业微信机器人、Server 酱、飞书、钉钉、Telegram、邮件、Notion、同步文件夹（坚果云 / WebDAV / S3，可接 Obsidian）、自定义 Webhook。可以推每日回顾、待办提醒、新整理的事、技能卡片和每日记忆文档；按你设的间隔合并推送，没有变化不连云端。</p>
+<p>支持 PushPlus、企业微信机器人、Server 酱、飞书、钉钉、Telegram、邮件、Notion、腾讯 ima 笔记（可写进指定的笔记本）、同步文件夹（坚果云 / WebDAV / S3，可接 Obsidian）、自定义 Webhook。</p>
+<ul>
+<li>每个通道分几张卡片设置：<strong>推什么</strong>（每日回顾、待办、新整理的事、技能卡片、每日记忆文档，还有每晚睡眠、专题、物品，各通道能推的略有不同）、<strong>什么时候推</strong>（每样内容单独定时间，一天可以设多个）、<strong>推多久以前的</strong>。</li>
+<li>也可以“每天一次，推前一天的完整内容”，推过的不再改动。</li>
+<li>通道详情顶部显示下一次推什么、上一次成功没有，可以预览推出去长什么样；失败时写明原因。没有新内容时不连云端。</li>
+</ul>
 <h3>复制给智能体</h3>
 <p>配置好同步文件夹后，在推送通道里点「复制给智能体」，把复制的内容粘贴给 Claude Code、Codex 等，它就能只读你的记忆库。想收回权限，删掉网盘的应用密码即可。</p>
 <h3>备份：设置 → 通用 → 备份恢复</h3>
@@ -242,6 +255,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <li><strong>默认已经在备份</strong>：没设过备份的，每晚自动备份到 Download（下载）/TaoSheng，保留 7 份，内容和手动备份一样完整（含各项密钥）。它能防卸载重装、清除数据，防不了手机丢失或损坏。</li>
 <li>建议再开一个云端备份：坚果云、WebDAV（Nextcloud、群晖等）或 S3 兼容存储（阿里云、腾讯云、R2 等）。</li>
 <li>可以设口令加密，保留 3 / 7 / 30 天版本，增量备份。</li>
+<li>坚果云等网盘限流时，已传的部分保留，之后按额度自动从断点续传；升级 App 后不会从头重传。</li>
 <li>换手机时在开箱向导第一页选「从备份恢复」，连设置和密钥一起恢复。</li>
 </ul>
 <h3 id="restore">找回以前的备份（同一台手机重装后）</h3>
@@ -283,7 +297,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <h3>The four tabs</h3>
 <table>
 <tr><th>Today</th><td>Listening status, the day’s rhythm, things to confirm and the timeline. The magnifier searches lines and events.</td></tr>
-<tr><th>Ask</th><td>Type a question like “What did I promise this week?” Answers cite the original lines.</td></tr>
+<tr><th>Ask</th><td>Type a question like “What did I promise this week?” Answers cite the original lines. Sleep, places, screen time and calls are searchable too.</td></tr>
 <tr><th>Memory</th><td>Daily reviews, key facts, starred items, ideas and skill cards.</td></tr>
 <tr><th>Todo</th><td>To confirm / doing / done. Swipe left to star, right to delete.</td></tr>
 </table>
@@ -302,6 +316,8 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <tr><th>Alibaba Qwen</th><td>Lots of multi-person conversation; the service separates speakers itself.</td></tr>
 <tr><th>Custom</th><td>Your own OpenAI-compatible service, with per-line timing and speakers.</td></tr>
 </table>
+<h3>Phone playback: Settings → Capture → Playback</h3>
+<p>Choose what happens when your phone itself plays music or video: don’t record / don’t transcribe / don’t digest / record as usual, with a comparison table on the page. The default is record as usual, so nothing you say is missed; the program’s audio is marked as grey “media” and never becomes todos. Set any app on its own — for example, don’t record a video app you scroll a lot. Headphones and Bluetooth playback aren’t affected.</p>
 <h3>LLM: Settings → Digest → Digest model</h3>
 <ul>
 <li>No key needed with the <a href="#official">official digest service</a>, billed in credits. You can also use credits only as a fallback when your own key fails (opt-in, off by default).</li>
@@ -309,7 +325,8 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <li>A dozen built-in providers (Doubao, Qwen, Kimi, Zhipu…) with one-tap switching and balance alerts.</li>
 <li>Any OpenAI-compatible endpoint, custom headers, or a self-hosted model on your LAN.</li>
 <li>With several models configured, it fails over automatically when the main one is down or out of credit.</li>
-<li>“Think before digesting” is on by default: fewer, more accurate todos. With your own key it costs about 2–3× as much and is slower; turn it off in <span class="path">Settings → Digest → Digest model</span>. The official digest service always thinks first.</li>
+<li>With your own key, “Test connection” checks it and explains recent failures; the Digest model page’s “Digest health” shows each model’s recent missed lines, missing titles and format errors.</li>
+<li>“Think before digesting” is on by default: fewer, more accurate todos. With your own key it costs about 2–3× as much and is slower; turn it off in <span class="path">Settings → Digest → Digest model</span>.</li>
 </ul>
 <blockquote>Fully on your own devices: on-device transcription plus a LAN-hosted model.</blockquote>
 <h3>Fixing what the digest got wrong</h3>
@@ -318,6 +335,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <li>Wrong name? Tap it and rename it for every event that day, or just this one.</li>
 <li>After you edit the transcript, the event keeps a “Transcript edited · Re-digest” marker until you re-digest or dismiss it.</li>
 <li>Your edits survive later re-digests.</li>
+<li>Ideas, key facts, decisions and knowledge can all be deleted: open one and tap “Delete”, long-press to select several, or swipe right twice like a todo. Only that item goes; the event and transcript stay.</li>
 </ul>`,
       },
       {
@@ -363,6 +381,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <ol>
 <li>On Today, tap <strong>◉ Topic</strong> on the orange card and pick meeting, class, call/interview or script.</li>
 <li>It organizes as you go in ten-minute blocks, so notes arrive soon after you finish — even when speakers are unknown.</li>
+<li>Notes open with a summary and conclusions for the whole session; key points come in half-hour sections of 3–5 items each. Action items only include things someone agreed to or was assigned; decisions only what was clearly settled.</li>
 <li>Tap “📍 Mark” at important moments for extra detail and kept audio.</li>
 <li>Pause, resume, schedule ahead, or select a past time range afterwards.</li>
 </ol>`,
@@ -376,13 +395,15 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <li>Edit a skill’s instructions, copy it into your own version, or create one; try it on real data before saving.</li>
 <li>Skills that run after each digest (like meeting notes) can have a <strong>push window</strong>, e.g. 8:00–22:00. Cards made outside it still appear in the timeline and are sent as one notification when the window opens.</li>
 <li>Cards are editable: open one and tap “Edit”. Every field except quotes can be changed, with “Restore original” to undo. Re-generating creates a new card instead of overwriting an edited one.</li>
+<li><strong>My digest rules</strong>: under “Basics” in Skills, add your own rules one per line, such as “callbacks clients ask for are todos”. The built-in rules still apply, and yours win when they conflict. Daily digests, re-digests and topics all follow them; only future digests change.</li>
 </ul>`,
       },
       {
         id: 'todo', title: 'Todos & reminders', summary: 'Automatic todos, voice todos, alarm-grade reminders.',
         html: `
 <ul>
-<li>Promises become todos under “To confirm”. Say “sent it” later and the matching todo completes itself.</li>
+<li>Things you need to do (including what you promised others) become todos under “To confirm”; what others promised you, or work clearly handed to someone else, doesn’t. Lines from an unrecognized speaker also land in “To confirm” for you to decide. Say “sent it” later and the matching todo completes itself.</li>
+<li>Automatic digests don’t create memos: reminders become todos, and numbers or amounts become key facts.</li>
 <li>If the same thing is already a todo (or one you recently ignored), it isn’t added again; different due times stay separate.</li>
 <li>Open a todo to edit its text, “with whom” and due time. Long-press to select several and merge duplicates into one.</li>
 <li>Add by voice from the notification, a long-press on the app icon, or the widget.</li>
@@ -440,6 +461,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <li>Woke up, checked your phone and fell back asleep? That counts as one wake-up, with the screen time noted, not the end of the night.</li>
 <li>In the morning, open “Last night”: tap dots to replay, pinch to zoom, answer up to three yes/no questions to improve accuracy.</li>
 <li>Tag nights (“side sleeping”, “humidifier on”) to compare; weekly report every Monday; a one-page PDF for your doctor over 7/30/90 days.</li>
+<li>To keep the audio, tick “Include sleep sounds” when exporting from <span class="path">Settings → Capture → Recording → Recording pack</span>; snores, coughs and other clips are named by event in a “Sleep sounds” folder.</li>
 </ul>
 <blockquote>Estimated from phone audio. For reference only, not a medical test.</blockquote>`,
       },
@@ -457,11 +479,16 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
         id: 'sync', title: 'Push, backup & agents', summary: 'Send your memory where you work, and never lose it.',
         html: `
 <h3>Push: Settings → Digest → Push channels</h3>
-<p>PushPlus, WeCom bots, ServerChan, Lark, DingTalk, Telegram, email, Notion, a sync folder (WebDAV / Nutstore / S3, works with Obsidian) and custom webhooks. Incremental, batched, and offline when nothing changed.</p>
+<p>PushPlus, WeCom bots, ServerChan, Lark, DingTalk, Telegram, email, Notion, Tencent ima notes (into a notebook you choose), a sync folder (WebDAV / Nutstore / S3, works with Obsidian) and custom webhooks.</p>
+<ul>
+<li>Each channel is set up in a few cards: <strong>what to push</strong> (daily reviews, todos, new digests, skill cards, daily memory docs, plus nightly sleep, topics and things; options vary by channel), <strong>when</strong> (each item on its own schedule, several times a day if you like) and <strong>how far back</strong>.</li>
+<li>Or push once a day with the previous day’s complete content, which never changes afterwards.</li>
+<li>The channel page shows what goes next and whether the last push worked, with a preview; failures say why. Nothing changes, nothing is sent.</li>
+</ul>
 <h3>Copy for agent</h3>
 <p>With a sync folder set up, tap “Copy for agent” and paste into Claude Code or Codex for read-only access to your memory. Revoke by deleting the app password.</p>
 <h3>Backup: Settings → General → Backup</h3>
-<p>By default TaoSheng backs up every night to Download/TaoSheng (7 copies, keys included). That survives a reinstall but not a lost phone, so add WebDAV, Nutstore or S3-compatible storage too; passphrase encryption and 3/7/30-day versions are available. Restore on a new phone from the setup wizard.</p>
+<p>By default TaoSheng backs up every night to Download/TaoSheng (7 copies, keys included). That survives a reinstall but not a lost phone, so add WebDAV, Nutstore or S3-compatible storage too; passphrase encryption and 3/7/30-day versions are available. If Nutstore or another drive rate-limits you, uploaded parts are kept and the backup resumes on its own. Restore on a new phone from the setup wizard.</p>
 <p>Reinstalled on the same phone: <span class="path">Settings → General → Backup → Find earlier backups</span>, open Download/TaoSheng, pick the newest folder, then tap “Restore all from local folder”.</p>`,
       },
     ],
