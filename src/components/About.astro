@@ -7,7 +7,7 @@ const MAILTO = `mailto:${CONTACT_EMAIL}`;
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const zh = lang === 'zh';
-const people = ['ethansunqing', 'JunWeiUp', 'SoukNow', 'sheacoding', 'feitian124', 'xhp1211'];
+const people = ['ethansunqing', 'JunWeiUp', 'SoukNow', 'sheacoding', 'feitian124', 'xhp1211', 'zj1123581321', 'vc1235-ui', 'r266-tech'];
 const T = zh
   ? {
       title: '关于涛声 · TaoSheng', desc: '为什么做涛声，它是怎么开发的，设计原则，以及怎么联系我们。',
@@ -39,7 +39,7 @@ const T = zh
       ],
       reply: '项目由个人维护，回复可能不及时，谢谢理解。',
       thanksT: '致谢',
-      thanks: '感谢为涛声贡献过代码的朋友，也感谢 feitian124 搭建了官网的第一版。',
+      thanks: '感谢为涛声贡献过代码的朋友，感谢 r266-tech 长期积极维护社区、帮大家复现和排查问题，也感谢 feitian124 搭建了官网的第一版。完整名单见仓库 README 的致谢。',
       licenseT: '许可证',
       license: '从 0.4.0 起，涛声源码按 FSL-1.1-MIT 公开：个人、学习、研究和公司内部使用都不受影响；不允许拿去做与涛声竞争的商业产品或服务。每个版本发布满两年，自动转为 MIT。0.3.1 及之前的版本永远是 MIT。',
     }
@@ -73,7 +73,7 @@ const T = zh
       ],
       reply: 'TaoSheng is maintained by one person, so replies may take a while.',
       thanksT: 'Thanks',
-      thanks: 'Thanks to everyone who contributed code, and to feitian124 for building the first version of this website.',
+      thanks: 'Thanks to everyone who contributed code, to r266-tech for actively looking after the community and helping others reproduce and diagnose problems, and to feitian124 for building the first version of this website. The full list is in the README acknowledgements.',
       licenseT: 'License',
       license: 'From 0.4.0 the source is available under FSL-1.1-MIT: personal, educational, research and internal company use are unaffected; competing commercial products or services are not allowed. Each release becomes MIT two years after it ships. Versions up to 0.3.1 remain MIT.',
     };
