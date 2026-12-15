@@ -163,7 +163,7 @@ const f = t.footer;
       <div class="wrap flex flex-col gap-2 border-t py-6 text-xs text-[var(--color-ink-3)] sm:flex-row sm:justify-between phase-line phase-dim" style="border-color:var(--color-line)">
         <span>© 2026 TaoSheng · {f.bottom}</span>
         {IS_CC
-          ? <span class="flex flex-wrap gap-x-4"><span>{HOST}</span><a class="hover:text-[var(--color-accent)]" href={ICP_LINK} target="_blank" rel="noopener">{ICP}</a></span>
+          ? <span class="flex flex-wrap gap-x-4"><span>{HOST}</span>{ICP && <a class="hover:text-[var(--color-accent)]" href={ICP_LINK} target="_blank" rel="noopener">{ICP}</a>}</span>
           : <span>{HOST}</span>}
       </div>
     </footer>

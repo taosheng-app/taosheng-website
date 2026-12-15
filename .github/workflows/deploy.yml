@@ -57,9 +57,10 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
   deploy-cc:
-    # taosheng.cc：同一份源码构建国内版（不含 GitHub 入口和意见墙，带备案号），推到工作室北京服务器
+    # taosheng.cc：同一份源码构建国内版（不含 GitHub 入口和意见墙），推到工作室北京服务器。
+    # 2026-12-15 起重新备案，暂停发布；恢复时把仓库变量 CC_SITE_ENABLED 设为 true
     needs: check
-    if: github.event_name != 'schedule' || github.event.schedule == '30 23 * * *' || needs.check.outputs.need_cc == 'true'
+    if: vars.CC_SITE_ENABLED == 'true' && (github.event_name != 'schedule' || github.event.schedule == '30 23 * * *' || needs.check.outputs.need_cc == 'true')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -81,7 +82,7 @@ jobs:
           install -m 700 -d ~/.ssh
           printf '%s\n' "$CC_DEPLOY_KEY" > ~/.ssh/cc_deploy && chmod 600 ~/.ssh/cc_deploy
           printf '%s\n' "$CC_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          # 服务器端是强制命令：收下 tar.gz、检查备案号、切换版本；网络抖动时重试
+          # 服务器端是强制命令：收下 tar.gz、检查首页、切换版本；网络抖动时重试
           for i in 1 2 3; do
             tar --exclude ./_redirects -C dist-cc -czf - . \
               | ssh -i ~/.ssh/cc_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 "deploy@$CC_DEPLOY_HOST" \

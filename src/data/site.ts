@@ -1,13 +1,14 @@
 /**
  * 站点版本：同一套源码构建两个站。
  * - app（默认）：taosheng.app，托管在 Cloudflare Pages。
- * - cc：taosheng.cc，国内服务器。不出现 GitHub 入口和意见墙，只留魔搭下载；底部放备案号。
+ * - cc：taosheng.cc，国内服务器。不出现 GitHub 入口和意见墙，只留魔搭下载；备案通过后底部放备案号。
  * 构建 cc 版：SITE_VARIANT=cc npm run build（输出到 dist-cc/）。
  */
 export const IS_CC = process.env.SITE_VARIANT === 'cc';
 export const SITE = IS_CC ? 'https://taosheng.cc' : 'https://taosheng.app';
 export const HOST = new URL(SITE).host;
-export const ICP = '粤ICP备2026202207号-1';
+/** 备案号。重新备案期间留空，页脚不显示；通过后填新号即可，构建检查会要求每页都有。 */
+export const ICP = '';
 export const ICP_LINK = 'https://beian.miit.gov.cn/';
 /** cc 版的联系邮箱（taosheng.app 仍用 GitHub Issue） */
 export const CONTACT_EMAIL = 'openrecode@agent.qq.com';
