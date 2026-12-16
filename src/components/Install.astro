@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import DownloadButton from './DownloadButton.astro';
-import IosBeta from './IosBeta.astro';
 import { pathFor, type Lang } from '../data/i18n';
 import { getRelease, mb, releaseDate, REPO, RELEASES, MS_BASE, CERT_SHA256 } from '../data/release';
 import { IS_CC } from '../data/site';
@@ -12,10 +11,10 @@ const r = await getRelease();
 const l = (p: string) => pathFor(lang, p);
 const T = zh
   ? {
-      title: '安装与校验 · 涛声 TaoSheng', desc: '下载涛声安卓安装包，安装步骤、后台保活、SHA-256 与签名证书校验、备用下载和从源码编译。',
-      h1: '安装涛声', lead: '点一下就从魔搭国内镜像下载，几十秒就好。下面是装好之后要做的几件事。',
-      latest: '最新正式版', released: '发布于', whatsNew: '这一版更新了什么', changelog: '完整更新日志',
-      steps: '四步装好',
+      title: '安装与校验 · 涛声 TaoSheng', desc: '通过 TestFlight 安装涛声 iOS 内测版，或下载安卓安装包。安装步骤、后台保活、SHA-256 与签名证书校验、备用下载和从源码编译。',
+      h1: '安装涛声', lead: '安卓手机可直接下载安装包。用 iPhone 的话，点「下载 iOS 版」查看图解，跟着两步就能安装。',
+      latest: '安卓最新正式版', released: '发布于', whatsNew: '这一版更新了什么', changelog: '完整更新日志',
+      steps: '安卓安装步骤',
       s: [
         ['下载', '点上面的按钮，安装包从魔搭国内镜像下载。在微信里打开的，请先点右上角，选「在浏览器打开」。'],
         ['安装', '打开下载好的 APK。提示“未知来源”时，按提示允许这一次安装。'],
@@ -32,10 +31,10 @@ const T = zh
       update: '以后怎么更新', updateD: 'App 内会自动检查新版本，优先下载几 MB 的差异包，在后台下好、备份好再提醒你，点一下就装。国内走魔搭镜像。',
     }
   : {
-      title: 'Install & verify — TaoSheng', desc: 'Download the TaoSheng APK. Install steps, keep-alive, SHA-256 and signing certificate checks, mirrors, and building from source.',
-      h1: 'Install TaoSheng', lead: 'One tap downloads from the ModelScope mirror. Here’s what to do once it’s on your phone.',
-      latest: 'Latest release', released: 'Released', whatsNew: 'What’s new in this release', changelog: 'Full changelog',
-      steps: 'Four steps',
+      title: 'Install & verify — TaoSheng', desc: 'Get the iOS beta via TestFlight or download the Android APK. Install steps, keep-alive, SHA-256 and signing certificate checks, mirrors, and building from source.',
+      h1: 'Install TaoSheng', lead: 'Download the APK on Android, or tap iOS for a two-step guide to installing the beta on your iPhone.',
+      latest: 'Latest Android release', released: 'Released', whatsNew: 'What’s new in this release', changelog: 'Full changelog',
+      steps: 'Android installation',
       s: [
         ['Download', 'Tap the button above. In WeChat, first tap ··· and choose “Open in browser”.'],
         ['Install', 'Open the APK. If Android warns about unknown sources, allow this install.'],
@@ -61,7 +60,6 @@ const notes = r.notes.split('\n').map((x) => x.trim()).filter(Boolean);
         <h1 class="reveal mt-8 text-[clamp(2.6rem,6vw,4.8rem)] font-bold leading-[1.05] tracking-[-0.035em]" style="--d:60ms">{T.h1}</h1>
         <p class="lead reveal mt-6 max-w-xl" style="--d:120ms">{T.lead}</p>
         <DownloadButton lang={lang} class="reveal mt-10" />
-        <IosBeta lang={lang} class="reveal mt-8 max-w-[31rem]" style="--d:160ms" />
       </div>
       <div class="reveal rounded-[28px] bg-white p-7" style="--d:180ms">
         <p class="text-[13px] text-[var(--color-ink-3)]">{T.latest}</p>

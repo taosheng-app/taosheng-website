@@ -10,10 +10,9 @@ import ScreenFootprint from './phone/ScreenFootprint.astro';
 import ScreenThings from './phone/ScreenThings.astro';
 import ScreenAlarm from './phone/ScreenAlarm.astro';
 import DownloadButton from './DownloadButton.astro';
-import IosBeta from './IosBeta.astro';
 import { home } from '../data/home';
-import { pathFor, ui, type Lang } from '../data/i18n';
-import { REPO, getRelease, mb } from '../data/release';
+import { pathFor, type Lang } from '../data/i18n';
+import { REPO } from '../data/release';
 import { IS_CC } from '../data/site';
 import { getChangelog, shortHeadline } from '../data/changelog';
 
@@ -22,7 +21,6 @@ const { lang } = Astro.props;
 const T = home[lang];
 const l = (p: string) => pathFor(lang, p);
 const zh = lang === 'zh';
-const r = await getRelease();
 const F = T.footprint, K = T.things, D = T.todo;
 // 中文标题按逗号分句，每句不拆行（避免“终 / 于有了地方”这种断法）
 const clauses = (t: string) => (zh ? t.split(/(?<=，)/) : [t]);
@@ -31,18 +29,13 @@ const news = (await getChangelog())[0];
 
 <Base lang={lang} path="/" title={T.title} description={T.desc} stars>
   <!-- ============ 首屏 ============ -->
-  <section class="hero relative overflow-hidden pt-28 pb-20 sm:pt-36 lg:pb-28">
+  <section class="hero relative overflow-hidden pt-20 pb-20 sm:pt-24 lg:pb-28">
     <div class="pointer-events-none absolute inset-0 -z-0" aria-hidden="true">
       <div class="glow"></div>
     </div>
-    <div class="wrap relative grid items-center gap-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+    <div class="wrap relative grid grid-cols-1 items-center gap-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
       <div>
-        <div class="reveal mb-6 flex flex-wrap gap-2.5">
-          <a href="#ios-beta" class="news-pill">
-            <span class="news-tag">iPhone</span>
-            <span class="news-text">{zh ? 'iOS 版开放内测' : 'iOS beta is open'}</span>
-            <span aria-hidden="true">↓</span>
-          </a>
+        <div class="reveal mb-4 flex flex-wrap gap-2.5">
           {news && (
             <a href={`${l('/changelog')}#v${news.version}`} class="news-pill" data-news={news.version}>
               <span class="news-tag tnum">v{news.version}</span>
@@ -54,29 +47,26 @@ const news = (await getChangelog())[0];
         <p class="reveal flex items-center gap-2.5 text-[13px] font-medium text-[var(--color-ink-2)]">
           <span class="live-dot"></span>{T.hero.live}
         </p>
-        <h1 class:list={['display mt-6', !zh && 'display-en']}>
+        <h1 class:list={['display mt-4', !zh && 'display-en']}>
           {T.hero.lines.map((line, i) => (
             <span class="reveal block" style={`--d:${80 + i * 90}ms`}>
               {i === 2 ? <span class="hero-accent">{line}</span> : line}
             </span>
           ))}
         </h1>
-        <p class="reveal mt-7 flex items-center gap-3 text-[clamp(1.25rem,2.4vw,1.75rem)] font-semibold tracking-tight" style="--d:330ms">
+        <p class="reveal mt-5 flex items-center gap-3 text-[clamp(1.25rem,2.4vw,1.75rem)] font-semibold tracking-tight" style="--d:330ms">
           <span class="h-[2px] w-8 rounded bg-[var(--color-accent)]" aria-hidden="true"></span>{T.hero.context}
         </p>
-        <p class="lead reveal mt-5 max-w-[34rem]" style="--d:400ms">{T.hero.lead}</p>
-        <div class="reveal mt-10 max-w-[31rem]" style="--d:440ms">
-          <div class="flex gap-3">
-            <DownloadButton lang={lang} meta={false} block class="min-w-0 flex-1 sm:flex-none" />
-            {!IS_CC && <a href={REPO} target="_blank" rel="noopener" class="btn btn-ghost h-14 shrink-0 gap-2 px-5 text-[15px] sm:px-6" aria-label={T.hero.source}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 00-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>
-              <span class:list={[!zh && 'max-sm:sr-only']}>{T.hero.source}</span>
+        <p class="lead reveal mt-4 max-w-[34rem]" style="--d:400ms">{T.hero.lead}</p>
+        <div class="reveal mt-6" style="--d:440ms">
+          <DownloadButton lang={lang}>
+            {!IS_CC && <a href={REPO} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-medium hover:underline">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 00-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>
+              {T.hero.source}
             </a>}
-          </div>
-          <p class="mt-3.5 text-[13px] tnum text-[var(--color-ink-3)]" data-release-meta>{ui[lang].meta(r.version, mb(r.size))} · {ui[lang].viaMs}</p>
+          </DownloadButton>
         </div>
-        <IosBeta lang={lang} class="reveal mt-6 max-w-[31rem]" style="--d:480ms" />
-        <ul class="reveal mt-12 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-[var(--color-ink-3)]" style="--d:520ms">
+        <ul class="reveal mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-[var(--color-ink-3)]" style="--d:520ms">
           {T.hero.trust.map((x) => <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="var(--color-accent)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>{x}</li>)}
         </ul>
       </div>
@@ -505,7 +495,7 @@ const news = (await getChangelog())[0];
           <img src="/logo.svg" alt="" width="72" height="72" class="rounded-[20px] shadow-[0_20px_40px_-16px_rgba(240,123,46,.8)]" />
           <h2 class="mt-10 max-w-3xl text-balance text-[2.2rem] font-bold leading-[1.15] tracking-tight text-white sm:text-[3.4rem]">{T.cta.title}</h2>
           <p class="mt-6 text-[16px] text-white/60">{T.cta.body}</p>
-          <DownloadButton lang={lang} variant="accent" dark class="mt-10 items-center" />
+          <DownloadButton lang={lang} dark class="mt-10" />
           <a href={l('/download')} class="mt-6 text-[14px] text-white/60 underline decoration-white/25 underline-offset-4 hover:text-white">{T.cta.install}</a>
         </div>
       </div>
@@ -524,6 +514,15 @@ const news = (await getChangelog())[0];
     filter: blur(10px);
   }
   .display-en { font-size: clamp(2.8rem, 7vw, 6rem); }
+  @media (min-width: 1024px) {
+    .hero .display { font-size: clamp(4rem, min(8vw, 11vh), 7.6rem); }
+    .hero .display-en { font-size: clamp(3.75rem, min(6.4vw, 9vh), 6rem); }
+  }
+  @media (max-width: 359px) {
+    .hero .display { font-size: 2.65rem; }
+    .hero .lead { font-size: 1rem; line-height: 1.65; }
+    :global(.moment-phone) { --pw: 230; }
+  }
   .hero-accent {
     background: linear-gradient(100deg, #f49a5a 0%, #f07b2e 40%, #d9611a 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -532,7 +531,7 @@ const news = (await getChangelog())[0];
   @media (min-width: 640px) { :global(.hero-phone) { --pw: 330; } }
   :global(.day-phone) { --pw: 336; }
   @media (min-width: 1280px) { :global(.day-phone) { --pw: 360; } }
-  :global(.moment-phone) { --pw: 270; }
+  @media (min-width: 360px) { :global(.moment-phone) { --pw: 270; } }
 
   .rings { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
   .rings i {
@@ -680,8 +679,8 @@ const news = (await getChangelog())[0];
   .drawer-handle { position: absolute; left: 50%; top: 7px; width: 44px; height: 5px; margin-left: -22px; border-radius: 4px; background: #d9cfc2; }
 
   /* 待办 */
-  .td-grid { display: grid; gap: 28px; }
-  @media (min-width: 900px) { .td-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+  .td-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  @media (min-width: 900px) { .td-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
   .td-vis { position: relative; height: 440px; border-radius: 28px; overflow: hidden; }
   .td-home { background: radial-gradient(120% 80% at 20% 0%, #ffd2ad 0%, #f7a46d 38%, #c45a2a 100%); padding: 22px 16px; }
   .td-clock { color: #fff; text-align: center; margin-top: 6px; }

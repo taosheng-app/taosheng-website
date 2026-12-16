@@ -2,12 +2,12 @@
 export const home = {
   zh: {
     title: '涛声 TaoSheng · 替你听，替你记，替你想',
-    desc: '你的 24 小时人生上下文。一部安卓手机全天收音：自动转写、认出谁在说、AI 整理成待办和记忆，夜里还能记下鼾声和梦话。不用买硬件、不用注册账号，数据只在你自己手机里。',
+    desc: '你的 24 小时人生上下文。用手机全天收音，自动转写、认出谁在说、AI 整理成待办和记忆，夜里还能记下鼾声和梦话。不用买硬件、不用注册账号，数据只在你自己手机里。',
     hero: {
       live: '正在聆听',
       context: '你的 24 小时人生上下文。',
       lines: ['替你听，', '替你记，', '替你想。'],
-      lead: '一部安卓手机就够：全天收音，自动转写，认出谁在说，再让 AI 整理成待办、约定和记忆。不用买硬件，不用注册账号，数据只在你自己手机里。',
+      lead: '一部手机就能全天收音，自动转写，认出谁在说。AI 把对话整理成待办、约定和记忆。不用注册，录音留在手机里。',
       source: '看源码',
       trust: ['不用注册账号', '录音和记忆存在手机里', '人声检测与声纹在本机', '只录人声 · 实测约 0.5%/小时'],
       demo: [
@@ -136,7 +136,7 @@ export const home = {
       items: [
         ['涛声要钱吗？', 'App 免费，源码公开。用自己的密钥时，云端转写和大模型按你账号下服务商的价格计费；不想申请密钥，也可以用官方服务，按实际用量扣点。用本地转写，转写这部分一分钱不花。'],
         ['需要买录音硬件吗？', '不需要，手机麦克风就够。USB、有线领夹麦插上就自动用；蓝牙耳机、大疆 Mic 在 设置 → 记录 → 录音管理 →「录音输入」里打开一次，以后连上就用，断开自动切回手机。'],
-        ['支持哪些手机？', 'Android 10 及以上、64 位（arm64）手机，近几年的手机基本都是。主要在小米 14 Pro 上实测；华为、荣耀、鸿蒙（含卓易通）有专门的保活引导。骁龙 8 Gen 1、8+ Gen 1、8 Gen 2、8 Gen 3、8 至尊版、8 至尊版第 5 代会自动下载对应的 NPU 模型，本机识别更快（目前只在 8 Gen 3 上实测）；其他手机用 CPU 识别，照样能用。'],
+        ['支持哪些手机？', 'iPhone 需要 iOS 26 及以上，可通过 TestFlight 安装内测版。安卓版支持 Android 10 及以上、64 位（arm64）手机，近几年的手机基本都是。主要在小米 14 Pro 上实测；华为、荣耀、鸿蒙（含卓易通）有专门的保活引导。骁龙 8 Gen 1、8+ Gen 1、8 Gen 2、8 Gen 3、8 至尊版、8 至尊版第 5 代会自动下载对应的 NPU 模型，本机识别更快（目前只在 8 Gen 3 上实测）；其他手机用 CPU 识别，照样能用。'],
         ['录音会上传到你们的服务器吗？', '默认不会。只有你选择用官方服务时，录音和文字才会经官方服务器处理：只用来完成这一次处理，官方服务器不保存，也不用于训练模型。用自己的密钥、本地转写、推送或备份时，数据直接发往你自己配置的服务，不经过我们的服务器。'],
         ['可以完全离线用吗？', '转写可以，下载本地 SenseVoice 模型即可。整理需要大模型，可以填局域网自建模型的地址，让转写和整理全程不出你自己的设备。'],
         ['费电吗？', '只在有人说话时录，安静时不录，实测约 0.5%/小时。夜间睡眠在没充电且电量低于 30% 时会提醒一次。'],
@@ -146,18 +146,18 @@ export const home = {
     },
     cta: {
       title: '把说过的话，变成能找回来的记忆。',
-      body: '免费下载，不用注册。一部 Android 10+ 手机就能开始。',
+      body: '免费下载，不用注册。支持 Android 10+ 和 iOS 26+（内测）。',
       install: '安装说明与校验',
     },
   },
   en: {
     title: 'TaoSheng — It listens, remembers, and thinks for you',
-    desc: 'Your 24-hour life, as context. Your Android phone listens all day, transcribes, knows who is talking, and turns it into todos and memories — even snoring and sleep talk at night. No hardware, no account, your data stays on your phone.',
+    desc: 'Your 24-hour life, as context. Your phone listens all day, transcribes, knows who is talking, and turns it into todos and memories — even snoring and sleep talk at night. No hardware, no account, your data stays on your phone.',
     hero: {
       live: 'Listening',
       context: 'Your 24-hour life, as context.',
       lines: ['It listens.', 'It remembers.', 'It thinks.'],
-      lead: 'All you need is your Android phone. It listens all day, transcribes, recognizes who is speaking, and lets AI turn it into todos, promises and memories. No hardware, no account, and your data never leaves your phone.',
+      lead: 'Your phone captures conversations, transcribes them and recognizes who’s speaking. AI turns them into tasks, promises and memories. No account needed. Recordings stay on your phone.',
       source: 'Source',
       trust: ['No account', 'Recordings stay on your phone', 'Voice detection & voiceprints on device', 'Speech only · ~0.5% battery/hour'],
       demo: [
@@ -286,7 +286,7 @@ export const home = {
       items: [
         ['Does it cost anything?', 'The app is free and the source is public. With your own keys, cloud transcription and LLM calls are billed by your providers; or use the official service and pay per use in credits. On-device transcription costs nothing.'],
         ['Do I need recording hardware?', 'No, the phone mic is enough. USB and wired mics are used as soon as you plug them in; turn on Bluetooth earbuds or a DJI Mic once under Settings → Capture → Recording → Input, and it switches back to the phone when they disconnect.'],
-        ['Which phones are supported?', 'Android 10+ on 64-bit (arm64) phones, which covers almost every recent phone. It is mainly tested on a Xiaomi 14 Pro, with keep-alive guides for Huawei, Honor and HarmonyOS. Snapdragon 8 Gen 1 through 8 Elite Gen 5 download a matching NPU model for faster on-device transcription (only tested on 8 Gen 3); other phones use the CPU.'],
+        ['Which phones are supported?', 'The iPhone beta requires iOS 26 or later and is available through TestFlight. The Android version supports Android 10+ on 64-bit (arm64) phones, which covers almost every recent phone. It is mainly tested on a Xiaomi 14 Pro, with keep-alive guides for Huawei, Honor and HarmonyOS. Snapdragon 8 Gen 1 through 8 Elite Gen 5 download a matching NPU model for faster on-device transcription (only tested on 8 Gen 3); other phones use the CPU.'],
         ['Is my audio uploaded to your servers?', 'Not by default. Only if you choose the official service does audio or text pass through our server, used for that one request, never kept or used for training. With your own keys, on-device transcription, push or backup, data goes straight to services you configured, not through us.'],
         ['Can it run fully offline?', 'Transcription can, with the on-device SenseVoice model. The digest needs an LLM, but you can point it at a self-hosted model on your LAN.'],
         ['Battery?', 'It records only when someone speaks: about 0.5% per hour in testing. Sleep tracking reminds you once if you’re below 30% and not charging.'],
@@ -296,7 +296,7 @@ export const home = {
     },
     cta: {
       title: 'Turn what you say into memory you can find.',
-      body: 'Free to download, no sign-up. All you need is an Android 10+ phone.',
+      body: 'Free to download, no sign-up. Available on Android 10+ and iOS 26+ (beta).',
       install: 'Install guide & checksums',
     },
   },

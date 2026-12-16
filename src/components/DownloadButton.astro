@@ -1,19 +1,66 @@
 ---
 import { ui, type Lang } from '../data/i18n';
 import { getRelease, mb, APK_DOWNLOAD } from '../data/release';
-interface Props { lang: Lang; variant?: 'primary' | 'accent'; meta?: boolean; class?: string; dark?: boolean; block?: boolean }
-const { lang, variant = 'primary', meta = true, class: cls, dark = false, block = false } = Astro.props;
+interface Props { lang: Lang; compact?: boolean; dark?: boolean; class?: string }
+const { lang, compact = false, dark = false, class: cls } = Astro.props;
 const t = ui[lang];
+const zh = lang === 'zh';
 const r = await getRelease();
 ---
-<div class:list={['flex flex-col gap-3', block ? 'items-stretch' : 'items-start', cls]}>
-  <a href={APK_DOWNLOAD} data-download class:list={['btn h-14 text-[16px]', block ? 'w-full justify-center px-5 sm:px-7' : 'px-7', variant === 'accent' ? 'btn-accent' : 'btn-primary']}>
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.86 3.22a11.4 11.4 0 00-9.84 0L5.22 5.92a.38.38 0 10-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
-    {t.download}
-  </a>
-  {meta && (
-    <p class:list={['text-[13px] tnum', dark ? 'text-white/55' : 'text-[var(--color-ink-3)] phase-dim']} data-release-meta>
-      {t.meta(r.version, mb(r.size))} · {t.viaMs}
-    </p>
-  )}
+<div class:list={['downloads', { compact, dark }, cls]}>
+  <div class="platforms">
+    <a href={APK_DOWNLOAD} data-download class="btn platform" aria-label={t.download}>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.86 3.22a11.4 11.4 0 00-9.84 0L5.22 5.92a.38.38 0 10-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+      <span>
+        <strong>{compact ? t.androidShort : t.android}</strong>
+        {!compact && <small>{zh ? 'Android 10+ · APK' : '10+ · APK'}</small>}
+      </span>
+    </a>
+    <a href="#ios-beta" class="btn platform" aria-label={t.iosGuide} aria-haspopup="dialog" aria-controls="ios-beta">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.74c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.66zM14.1 5.98c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+      <span>
+        <strong>{compact ? 'iOS' : t.ios}</strong>
+        {!compact && <small>{zh ? 'iOS 26+ · 内测版' : 'iOS 26+ · Beta'}</small>}
+      </span>
+    </a>
+  </div>
+  {!compact && <div class="details">
+    <span class="tnum" data-release-meta>APK v{r.version} · {mb(r.size)} · {t.viaMs}</span>
+    <slot />
+  </div>}
 </div>
+<style>
+  .downloads { width: 100%; max-width: 28rem; container-type: inline-size; }
+  .platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .platform {
+    min-height: 68px; padding: 10px 4px; border-radius: 21px;
+    background: var(--color-ink); color: white; text-align: left;
+    box-shadow: 0 2px 3px #30180612, 0 12px 22px -13px #30180666;
+  }
+  .platform svg { flex: none; }
+  .platform strong { display: block; font-size: 17px; line-height: 1.3; font-weight: 600; }
+  .platform small { display: block; font-size: 12px; font-weight: 450; opacity: .78; margin-top: 2px; }
+  .details { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; font-size: 13px; color: var(--color-ink-2); }
+  :global(body[data-phase="night"]) .compact .platform, .dark .platform { background: white; color: var(--color-ink); }
+  .dark .details { color: #ffffffb8; justify-content: center; }
+  .compact { max-width: 21rem; }
+  .compact .platform { min-height: 42px; gap: 6px; padding: 6px; border-radius: 99px; }
+  .compact .platform strong { font-size: 14px; }
+  .compact .platform svg { width: 20px; height: 20px; }
+  .platform:hover { background: #ad4815; color: white; box-shadow: 0 10px 24px -12px #df611ea8; }
+  @container (max-width: 360px) {
+    .platforms { gap: 9px; }
+    .platform { gap: 7px; min-height: 62px; border-radius: 18px; }
+    .platform strong { font-size: 15px; }
+    .platform small { font-size: 11px; }
+    .platform svg { width: 24px; height: 24px; }
+    .details { font-size: 12px; gap: 5px 10px; }
+  }
+  @container (max-width: 285px) {
+    .platforms { gap: 6px; }
+    .platform { gap: 4px; }
+    .platform strong { font-size: 14px; }
+    .platform small { font-size: 10px; }
+    .platform svg { width: 20px; height: 20px; }
+  }
+</style>

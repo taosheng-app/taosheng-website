@@ -11,7 +11,10 @@ export function initSite() {
     nav?.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
   });
-  document.querySelectorAll('[data-menu] a').forEach((a) => a.addEventListener('click', () => nav?.classList.remove('open')));
+  document.querySelectorAll('[data-menu] a').forEach((a) => a.addEventListener('click', () => {
+    nav?.classList.remove('open');
+    menuBtn?.setAttribute('aria-expanded', 'false');
+  }));
 
   // 出场动画
   const io = new IntersectionObserver(

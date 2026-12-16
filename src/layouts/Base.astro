@@ -3,8 +3,11 @@ import '../styles/global.css';
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource/instrument-serif/400-italic.css';
 import { ui, pathFor, type Lang } from '../data/i18n';
-import { getRelease, mb, APK_DOWNLOAD, REPO } from '../data/release';
+import { getRelease, APK_DOWNLOAD, REPO } from '../data/release';
 import { IS_CC, SITE, HOST, ICP, ICP_LINK } from '../data/site';
+
+import DownloadButton from '../components/DownloadButton.astro';
+import IosBeta from '../components/IosBeta.astro';
 
 interface Props {
   lang: Lang;
@@ -90,10 +93,9 @@ const f = t.footer;
         </nav>
         <div class="ml-auto flex items-center gap-2">
           <a href={pathFor(other, path)} class="nav-link text-[13px] font-semibold" hreflang={other === 'zh' ? 'zh-CN' : 'en'} lang={other === 'zh' ? 'zh-CN' : 'en'} aria-label={t.langLabel}>{t.langSwitch}</a>
-          <a href={APK_DOWNLOAD} data-download class="btn btn-primary hidden h-10 px-5 text-sm sm:inline-flex">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            {t.downloadShort}
-          </a>
+          <div class="hidden w-52 sm:block">
+            <DownloadButton lang={lang} compact />
+          </div>
           <button class="nav-toggle grid h-10 w-10 place-items-center rounded-full lg:hidden" aria-label="Menu" aria-expanded="false" data-menu-btn>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke-linecap="round"/></svg>
           </button>
@@ -103,7 +105,7 @@ const f = t.footer;
         <nav class="flex flex-col" aria-label="Mobile">
           {navItems.map((n) => <a href={n.href} class="border-b py-4 text-2xl font-semibold tracking-tight phase-line" style="border-color:var(--nav-line)">{n.label}</a>)}
         </nav>
-        <a href={APK_DOWNLOAD} data-download class="btn btn-accent mt-6 h-14 w-full text-base">{t.download}</a>
+        <DownloadButton lang={lang} compact class="mt-6" />
       </div>
     </header>
 
@@ -120,10 +122,7 @@ const f = t.footer;
           </a>
           <p class="mt-5 text-xl font-semibold tracking-tight phase-ink">{f.tagline}</p>
           <p class="mt-3 max-w-sm text-sm leading-7 text-[var(--color-ink-3)] phase-dim">{f.desc}</p>
-          <a href={APK_DOWNLOAD} data-download class="btn btn-primary mt-7 h-11 px-6 text-sm">
-            {t.download}
-          </a>
-          <p class="mt-3 text-xs text-[var(--color-ink-3)] phase-dim" data-release-meta>{t.meta(r.version, mb(r.size))}</p>
+          <DownloadButton lang={lang} compact class="mt-7" />
         </div>
         <div class:list={['grid grid-cols-2 gap-8 text-sm', IS_CC ? 'sm:grid-cols-3' : 'sm:grid-cols-4']}>
           <div>
@@ -167,6 +166,8 @@ const f = t.footer;
           : <span>{HOST}</span>}
       </div>
     </footer>
+
+    <IosBeta lang={lang} />
 
     <!-- 微信 / QQ 等内置浏览器下载提示 -->
     <div class="wx-mask" data-wx hidden>
