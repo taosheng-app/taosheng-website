@@ -27,6 +27,8 @@ export function stripGithubLinks(html: string): string {
  * 先去掉 GitHub 链接再按文字替换。原句改了要同步这里，对不上就停止构建。
  */
 const CC_LEGAL: [string, string][] = [
+  ['We count landing visits, Android redirects and blocked download clicks, and iOS guide and invite clicks by day, channel and campaign. These counters store no personal or device identifiers, IP addresses, raw referrers or full query strings. ', 'We count Android download redirects by day. '],
+  ['本站按日汇总来源渠道、活动编号、落地访问、安卓下载跳转及受限提示、iOS 安装指引和邀请链接点击。统计表不保存个人或设备标识、IP、原始来源网址或完整查询参数。', '本站按日汇总安卓下载跳转次数。'],
   ['taosheng.app 不使用 Cookie', 'taosheng.cc 不使用 Cookie'],
   ['；“关于”页的贡献者头像从 GitHub 加载。网站托管在 Cloudflare，访问会产生其常规的服务器日志。', '。网站托管在阿里云，访问会产生常规的服务器日志。'],
   ['taosheng.app uses no cookies', 'taosheng.cc uses no cookies'],

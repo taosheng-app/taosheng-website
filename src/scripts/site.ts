@@ -1,5 +1,10 @@
+import { initChannel } from './channel.js';
 /** 全站共用：导航、出场动画、下载（版本刷新 + 微信提示）、英文提示 */
 export function initSite() {
+  let shareUrl = location.origin + '/';
+  if (!import.meta.env.SITE_CC) {
+    try { shareUrl = initChannel() || shareUrl; } catch {}
+  }
   const nav = document.querySelector<HTMLElement>('.site-nav');
   const onScroll = () => nav?.classList.toggle('scrolled', window.scrollY > 8);
   onScroll();
@@ -53,7 +58,7 @@ export function initSite() {
   const copyBtn = mask?.querySelector<HTMLButtonElement>('[data-wx-copy]');
   copyBtn?.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(location.origin + '/');
+      await navigator.clipboard.writeText(shareUrl);
       copyBtn.textContent = copyBtn.dataset.done ?? '✓';
     } catch {}
   });

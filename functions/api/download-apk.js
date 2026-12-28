@@ -1,3 +1,4 @@
+import { bots as BOT_UA, source, campaign, kind } from '../../lib/channel.js';
 const RELEASE_BASE =
   'https://modelscope.cn/models/OpenRecode/TaoSheng-releases/resolve/master/';
 const STABLE_VERSION = /^\d+(?:\.\d+)+$/;
@@ -5,8 +6,6 @@ const HEADERS = { 'cache-control': 'no-store' };
 
 // 下载计数：绑定了 D1（STATS，库 taosheng-stats）才记，没绑定或出错时跳过，不影响下载。
 // 表 downloads(day, kind, n)，day 为北京时间；kind 见 db/schema.sql。
-const BOT_UA = /bot|spider|crawl|slurp|preview|headless|python|curl|wget|go-http|okhttp|java\/|facebookexternalhit|early hints/i;
-
 async function count(env, request) {
   const db = env.STATS;
   if (!db) return;
@@ -17,7 +16,8 @@ async function count(env, request) {
   if (!ua || BOT_UA.test(ua)) {
     kinds = ['bot'];
   } else {
-    kinds = ['all'];
+    const url = new URL(request.url);
+    kinds = ['all', kind('android', source(url, ref, ua), campaign(url))];
     if (/MicroMessenger/i.test(ua)) kinds.push('wechat');
     let path = '';
     try { path = new URL(ref).pathname; } catch {}

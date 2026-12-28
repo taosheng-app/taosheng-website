@@ -8,6 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   outDir: process.env.SITE_VARIANT === 'cc' ? './dist-cc' : './dist',
   vite: {
+    define: { "import.meta.env.SITE_CC": JSON.stringify(process.env.SITE_VARIANT === "cc") },
     plugins: [tailwindcss()]
   }
 });
