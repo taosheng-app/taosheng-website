@@ -33,7 +33,7 @@ export const legal = {
 <p>数据始终由你掌控：录音可回放并导出（多段合成 M4A，附带原话与字幕），日报周报可整篇复制，每条原话可标星或删除；删除声纹样本或某个时间范围都会在本机立即生效。</p>
 <p>涛声刻意保留常驻通知与系统麦克风指示灯，不会被改造成隐蔽录音工具。录音与保存他人对话在很多国家和地区受法律约束，请遵守当地法律，并在需要时告知身边的人。</p>
 <h2>六、本网站</h2>
-<p>taosheng.app 不使用 Cookie 或第三方统计 SDK。本站按日汇总来源渠道、活动编号、落地访问、安卓下载跳转及受限提示、iOS 安装指引和邀请链接点击。统计表不保存个人或设备标识、IP、原始来源网址或完整查询参数。语言偏好等少量设置只保存在你自己的浏览器里；“关于”页的贡献者头像从 GitHub 加载。网站托管在 Cloudflare，访问会产生其常规的服务器日志。</p>
+<p>taosheng.app 不使用 Cookie。本站按日汇总来源渠道、活动编号、落地访问、安卓下载跳转及受限提示、iOS 安装指引和邀请链接点击。统计表不保存个人或设备标识、IP、原始来源网址或完整查询参数。语言偏好等少量设置只保存在你自己的浏览器里；“关于”页的贡献者头像从 GitHub 加载。网站托管在 Cloudflare，除常规服务器日志外，页面还会加载 Cloudflare 的访问和性能统计脚本。</p>
 <h2>七、政策更新与联系我们</h2>
 <p>随着项目演进，本政策可能会作适当调整；重要变更会在仓库 README 或版本发布说明中告知。隐私问题欢迎通过 ${issue('GitHub Issue')} 公开讨论。使用条款请参阅 <a href="/terms">《涛声使用条款》</a>。</p>`,
     },
@@ -62,7 +62,7 @@ export const legal = {
 <h2>5. Deletion, export and lawful use</h2>
 <p>Recordings can be replayed and exported; reports copied; any line starred or deleted. TaoSheng keeps a persistent notification and respects the microphone indicator; it must not be turned into a covert recorder. Recording conversations is subject to local law.</p>
 <h2>6. This website</h2>
-<p>taosheng.app uses no cookies or third-party analytics SDKs. We count landing visits, Android redirects and blocked download clicks, and iOS guide and invite clicks by day, channel and campaign. These counters store no personal or device identifiers, IP addresses, raw referrers or full query strings. Small preferences such as language are stored only in your browser; contributor avatars on the About page load from GitHub. The site is hosted on Cloudflare, which keeps standard server logs.</p>
+<p>taosheng.app uses no cookies. We count landing visits, Android redirects and blocked download clicks, and iOS guide and invite clicks by day, channel and campaign. These counters store no personal or device identifiers, IP addresses, raw referrers or full query strings. Small preferences such as language are stored only in your browser; contributor avatars on the About page load from GitHub. Cloudflare hosts the site, keeps standard server logs and loads a script for site traffic and performance analytics.</p>
 <h2>8. Changes and contact</h2>
 <p>Important changes will be announced in the README or release notes. Privacy questions are welcome as a ${issue('GitHub issue')}. See also the <a href="/en/terms">Terms of Use</a>.</p>`,
     },
