@@ -24,7 +24,7 @@ export const home = {
       lead: '它不需要你记得打开。手机在口袋里，有人说话才录，安静就不录。往下滑，看涛声怎样陪你过完一天。',
       moments: [
         { t: '08:40', screen: 'today', title: '认得出谁在说', body: '本机声纹认出“我”，也认得家人和同事。早饭时妈妈的一句话，会标上“妈妈”。第一次认不出？在原话上长按，选一次“这是谁”就记住了。', tags: ['CAM++ 本机声纹', '多人自动分段', '原话可回听、可手改'] },
-        { t: '11:05', screen: 'memory', title: '开会时，它在记纪要', body: '点一下“专题”，会议、培训、通话、口播稿都行。边开边整理，每 10 分钟一块，散会后很快就有纪要。听到要紧处点“记一下”，前后内容会整理得更细。', tags: ['会议 · 培训 · 通话 · 口播', '随时打点', '认不出人也能出纪要'] },
+        { t: '11:05', screen: 'memory', title: '开会时，它在记纪要', body: '点一下“专题”，会议、培训、通话、口播稿都行。边开边整理，每 10 分钟一块，散会后很快就有纪要。听到重点时轻点星星，长按星星就能找回今天的标记。', tags: ['会议 · 培训 · 通话 · 口播', '随时打点', '认不出人也能出纪要'] },
         { t: '14:32', screen: 'todo', title: '随口答应的事，不会再忘', body: '“下周三之前把报价单发给老王”——这句话会自动变成待办，到点提醒；之后你说一句“发了”，它就自己勾掉。要紧的事可以设成闹钟式强提醒，锁屏整屏响。', tags: ['自动摘待办', '日历视图', '闹钟级强提醒'] },
         { t: '15:20', screen: 'footprint', title: '见完客户，记录已经写好', body: '从星河科技出来，不用在车里补拜访记录。足迹记下你几点到、待了多久，这一个多小时里谈到的预算、答应的报价、约好的演示，都已经挂在这个地址下面。', tags: ['位置足迹', '停留点挂着当时的事', '地名可改成客户名'] },
         { t: '19:20', screen: 'ask', title: '问一句，就找回来', body: '“充电宝借给谁了？”“上周我答应老王什么了？”涛声带着查询工具去翻你的记忆，睡眠、足迹、屏幕使用、通话也能问；问“这周都做了什么”，会给出清单和统计。每个答案都标着出处，点一下就回到当时的原话。', tags: ['AI 问问', '全局搜索', '答案附原话'] },
@@ -77,7 +77,7 @@ export const home = {
         { t: '日历里看进行中', d: '一周一条，小点表示事情多少，红点是过期，虚线圈是待确认；点月份展开整月。过期的一键改到今天，也能多选一次排进手机日历。' },
         { t: '闹钟级强提醒', d: '到点持续响铃震动，锁屏也整屏弹出，直到你回应。按音量键 5 分钟后再响，按电源键就不再响。' },
       ],
-      widget: { status: '正在聆听', sub: '只在有人说话时录音', btns: ['加待办', '记一下', '开专题', '暂停'], sheet: '说一下要做的事', sheetSub: '几件事一起说也行，说完点“说完了”', said: '明天下午三点给张总回电话，周五前把报销单交了', done: '说完了', time: '9:41', date: '11月21日 星期五' },
+      widget: { status: '正在聆听', sub: '只在有人说话时录音', btns: ['加待办', '标记', '开专题', '暂停'], sheet: '说一下要做的事', sheetSub: '几件事一起说也行，说完点“说完了”', said: '明天下午三点给张总回电话，周五前把报销单交了', done: '说完了', time: '9:41', date: '11月21日 星期五' },
       cal: {
         month: '2026年11月', wk: ['一', '二', '三', '四', '五', '六', '日'], days: [17, 18, 19, 20, 21, 22, 23], sel: 21,
         dots: { 17: 1, 18: 2, 19: 1, 20: 3, 21: 2, 24: 0 } as Record<number, number>, overdueDay: 19, pendingDay: 22,
@@ -136,9 +136,10 @@ export const home = {
       items: [
         ['涛声要钱吗？', 'App 免费，源码公开。用自己的密钥时，云端转写和大模型按你账号下服务商的价格计费；不想申请密钥，也可以用官方服务，按实际用量扣点。用本地转写，转写这部分一分钱不花。'],
         ['需要买录音硬件吗？', '不需要，手机麦克风就够。USB、有线领夹麦插上就自动用；蓝牙耳机、大疆 Mic 在 设置 → 记录 → 录音管理 →「录音输入」里打开一次，以后连上就用，断开自动切回手机。'],
-        ['支持哪些手机？', 'iPhone 需要 iOS 26 及以上，可通过 TestFlight 安装内测版。安卓版支持 Android 10 及以上、64 位（arm64）手机，近几年的手机基本都是。主要在小米 14 Pro 上实测；华为、荣耀、鸿蒙（含卓易通）有专门的保活引导。骁龙 8 Gen 1、8+ Gen 1、8 Gen 2、8 Gen 3、8 至尊版、8 至尊版第 5 代会自动下载对应的 NPU 模型，本机识别更快（目前只在 8 Gen 3 上实测）；其他手机用 CPU 识别，照样能用。'],
+        ['支持哪些手机？', 'iPhone 需要 iOS 26 及以上，可通过 TestFlight 安装内测版。安卓版支持 Android 10 及以上、64 位（arm64）手机，近几年的手机基本都是。主要在小米 14 Pro 上实测；华为、荣耀、鸿蒙（含卓易通）有专门的保活引导。安装包内置骁龙 8 Gen 1、8+ Gen 1、8 Gen 2、8 Gen 3、8 至尊版和第五代骁龙 8 至尊版的 NPU 加速模型。部分麒麟设备可自动试用 HiAI，无法加速时回退到 CPU。'],
         ['录音会上传到你们的服务器吗？', '默认不会。只有你选择用官方服务时，录音和文字才会经官方服务器处理：只用来完成这一次处理，官方服务器不保存，也不用于训练模型。用自己的密钥、本地转写、推送或备份时，数据直接发往你自己配置的服务，不经过我们的服务器。'],
-        ['可以完全离线用吗？', '转写可以，下载本地 SenseVoice 模型即可。整理需要大模型，可以填局域网自建模型的地址，让转写和整理全程不出你自己的设备。'],
+        ['本机转写快了多少？', '我们为手机重新编译了 SenseVoice 模型。骁龙 8 Gen 3 可根据语音长短选择共享权重的 8 秒或 30 秒模型。在小米 14 Pro 上，同一批 87 段短句预热后，从提交录音到返回文字的耗时中位数由 769 毫秒降至 584 毫秒，缩短约 24%。长录音使用 CPU 时，会根据电量、温度和内存调整并行任务数，减少不必要的耗电。实际效果因设备和录音而异。'],
+        ['可以完全离线用吗？', '可以离线转写。安卓正式版内置 SenseVoice 模型，首次使用无需另行下载。整理需要大模型，可以填局域网自建模型的地址，让转写和整理全程不出你自己的设备。'],
         ['费电吗？', '只在有人说话时录，安静时不录，实测约 0.5%/小时。夜间睡眠在没充电且电量低于 30% 时会提醒一次。'],
         ['放音乐、刷视频时会录进去吗？', '默认照常记录：你说的话不会漏，手机外放的节目内容归为“媒体”，不进待办。不想录可以在 设置 → 记录 → 外放声音 里改成不录音、不转写或不整理，也能给某个 App 单独设。'],
         ['源码用的是什么许可？', '从 0.4.0 起按 FSL-1.1-MIT 公开：个人、学习、研究和公司内部使用都不受影响；不允许拿去做与涛声竞争的商业产品。每个版本发布满两年，自动转为 MIT。0.3.1 及之前的版本是 MIT。'],
@@ -174,7 +175,7 @@ export const home = {
       lead: 'You never have to remember to open it. It records only when someone speaks, and stays quiet otherwise. Scroll through one day with TaoSheng.',
       moments: [
         { t: '08:40', screen: 'today', title: 'It knows who is talking', body: 'On-device voiceprints recognize you, your family and your coworkers. Mom’s line at breakfast is labeled “Mom”. Not recognized yet? Long-press the line, pick “who is this” once, and it learns.', tags: ['On-device CAM++', 'Speaker segmentation', 'Replay and edit any line'] },
-        { t: '11:05', screen: 'memory', title: 'In meetings, it takes the notes', body: 'Tap “Topic” for a meeting, class, call or script. It organizes as you go, ten minutes at a time, so notes are ready soon after you wrap. Tap “Mark” at the important bits for extra detail.', tags: ['Meeting · class · call · script', 'Bookmarks', 'Notes even for unknown speakers'] },
+        { t: '11:05', screen: 'memory', title: 'In meetings, it takes the notes', body: 'Tap “Topic” for a meeting, class, call or script. It organizes as you go, ten minutes at a time, so notes are ready soon after you wrap. Tap the star to mark a moment. Hold it to see today’s marks.', tags: ['Meeting · class · call · script', 'Bookmarks', 'Notes even for unknown speakers'] },
         { t: '14:32', screen: 'todo', title: 'Casual promises stop slipping', body: '“Send Wang the quote before Wednesday” becomes a todo with a reminder. Later you say “sent it” and it ticks itself off. Important ones can ring like an alarm, full screen on the lock screen.', tags: ['Auto todos', 'Calendar view', 'Alarm-grade reminders'] },
         { t: '15:20', screen: 'footprint', title: 'Leave the client. The visit notes are done.', body: 'Walking out of Starriver Tech, there is nothing to write up in the car. Places logs when you arrived and how long you stayed — and the budget talk, the quote you promised and the demo you booked are already filed under that address.', tags: ['Places', 'What was said, filed by stay', 'Rename a place to the client'] },
         { t: '19:20', screen: 'ask', title: 'Just ask', body: '“Who has my power bank?” “What did I promise Wang last week?” TaoSheng searches your memory with real query tools — sleep, places, screen time and calls included, and “what did I do this week” gets a full list with stats. Every answer cites the exact line. Tap to hear it again.', tags: ['Ask', 'Global search', 'Cited answers'] },
@@ -286,9 +287,10 @@ export const home = {
       items: [
         ['Does it cost anything?', 'The app is free and the source is public. With your own keys, cloud transcription and LLM calls are billed by your providers; or use the official service and pay per use in credits. On-device transcription costs nothing.'],
         ['Do I need recording hardware?', 'No, the phone mic is enough. USB and wired mics are used as soon as you plug them in; turn on Bluetooth earbuds or a DJI Mic once under Settings → Capture → Recording → Input, and it switches back to the phone when they disconnect.'],
-        ['Which phones are supported?', 'The iPhone beta requires iOS 26 or later and is available through TestFlight. The Android version supports Android 10+ on 64-bit (arm64) phones, which covers almost every recent phone. It is mainly tested on a Xiaomi 14 Pro, with keep-alive guides for Huawei, Honor and HarmonyOS. Snapdragon 8 Gen 1 through 8 Elite Gen 5 download a matching NPU model for faster on-device transcription (only tested on 8 Gen 3); other phones use the CPU.'],
+        ['Which phones are supported?', 'The iPhone beta requires iOS 26 or later and is available through TestFlight. The Android version supports Android 10+ on 64-bit (arm64) phones, which covers almost every recent phone. It is mainly tested on a Xiaomi 14 Pro, with keep-alive guides for Huawei, Honor and HarmonyOS. The APK includes NPU models for six Snapdragon chips, from 8 Gen 1 through 8 Elite Gen 5. Some Kirin phones can try HiAI. The app falls back to the CPU when acceleration is unavailable.'],
         ['Is my audio uploaded to your servers?', 'Not by default. Only if you choose the official service does audio or text pass through our server, used for that one request, never kept or used for training. With your own keys, on-device transcription, push or backup, data goes straight to services you configured, not through us.'],
-        ['Can it run fully offline?', 'Transcription can, with the on-device SenseVoice model. The digest needs an LLM, but you can point it at a self-hosted model on your LAN.'],
+        ['How much faster is on-device transcription?', 'We recompiled SenseVoice for mobile devices. Snapdragon 8 Gen 3 can choose between 8-second and 30-second models that share weights. In a test of 87 short clips on a Xiaomi 14 Pro after warm-up, median time from request to text fell from 769 ms to 584 ms, about 24% less. For long recordings, CPU concurrency adapts to battery level, temperature and available memory to conserve power. Results vary by device and recording.'],
+        ['Can it run fully offline?', 'The Android release includes SenseVoice for offline transcription. The digest needs an LLM, but you can point it at a self-hosted model on your LAN.'],
         ['Battery?', 'It records only when someone speaks: about 0.5% per hour in testing. Sleep tracking reminds you once if you’re below 30% and not charging.'],
         ['Does it record music and videos?', 'By default it records as usual, so nothing you say is missed; audio your phone plays is marked as “media” and never becomes todos. To skip it, go to Settings → Capture → Playback and choose don’t record, don’t transcribe or don’t digest, for all apps or just one.'],
         ['What license is the source under?', 'From 0.4.0 it is FSL-1.1-MIT: personal, educational, research and internal company use are all fine; building a competing commercial product is not. Every release becomes MIT two years after it ships. Versions up to 0.3.1 are MIT.'],

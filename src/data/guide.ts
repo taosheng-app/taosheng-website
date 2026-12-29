@@ -26,7 +26,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <blockquote>只认官方签名的安装包。签名证书指纹和 SHA-256 校验值见 <a href="/download#verify">安装与校验</a>，别处下载的改装版可能被动过手脚。</blockquote>
 <h3>开箱向导（约 3 分钟）</h3>
 <ol>
-<li><strong>打开必要权限</strong>：麦克风、通知、电池白名单。每一项都会先说明用途，再弹系统确认。同时后台会自动下载本机转写模型（约 170～330 MB，用流量时会提醒）。转写默认就用本机识别，免费、录音不出手机；跳过向导的，开始聆听后连上 WiFi 也会自动准备。</li>
+<li><strong>打开必要权限</strong>。系统询问前会说明麦克风、通知和电池白名单的用途。安卓正式版内置本机转写模型，首次准备无需下载。默认使用本机转写，录音留在手机上。</li>
 <li><strong>配置整理模型</strong>：默认用<a href="#official">官方整理服务</a>，不用注册别的平台，按实际用量扣点。想用自己的密钥，点「我有自己的大模型密钥」→「去 DeepSeek 获取密钥」，在网页里创建密钥并复制，回到涛声会自动识别剪贴板并测试。也可以先选“以后再说”。</li>
 <li><strong>说句话试试</strong>：模型装好后说一句话，当场就能看到转写和整理出的事件、待办。</li>
 <li><strong>其他设置（可选）</strong>：向导最后会问要不要现在设置后台保活、云端备份、推送、足迹。建议先把<a href="#background">后台保活</a>设好。</li>
@@ -48,7 +48,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <h3>转写：设置 → 记录 → 语音转写</h3>
 <table>
 <tr><th>方式</th><td>适合谁</td></tr>
-<tr><th>本机识别（默认）</th><td>最在意隐私、不想花钱。SenseVoice 模型在手机上完全离线识别，只在说话停顿处切段，照常区分说话人。骁龙 8 Gen 1 到 8 至尊版第 5 代会自动下载对应的 NPU 模型加速（目前只在 8 Gen 3 上实测过），用不了就自动改用 CPU。</td></tr>
+<tr><th>本机识别（默认）</th><td>SenseVoice 在手机上离线识别，支持区分说话人。六款骁龙可自动匹配 NPU 加速模型，部分麒麟设备可在自检后试用 HiAI。无法加速时自动改用 CPU。转写长录音时，手机会根据电量、温度和可用内存调整并行任务数。</td></tr>
 <tr><th>官方云端转写</th><td>想更准、又不想自己申请密钥。按录音时长扣点，默认关闭；第一次开启会说明扣点更多、音频会经官方服务器转给模型（不保存）。可以设每天最多扣多少点，到了上限当天剩下的录音改用本机转写。</td></tr>
 <tr><th>豆包语音</th><td>想要更快更准。填豆包语音 API Key；有火山方舟 Agent Plan 套餐的，也可以填套餐的专属 Key。</td></tr>
 <tr><th>阿里百炼千问</th><td>多人对话多，需要服务端直接区分说话人。</td></tr>
@@ -126,10 +126,10 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <li>今天页顶部的橙色主卡上点 <strong>◉ 专题</strong>，选类型：会议、培训、通话·访谈、口播稿。</li>
 <li>录音期间边开边整理，每 10 分钟一块；结束后很快出纪要，认不出参会人也能出。</li>
 <li>纪要里，摘要和结论概括整场；要点按半小时分段，每段 3～5 条并附一句概括，点段标题展开或收起。行动项只收有人答应或被指派的事，决定只收明确定下的事。</li>
-<li>听到要紧处点「📍记一下」，前后的内容会整理得更细，重点原声保留。</li>
+<li>听到重点时轻点首页星星，长按查看今日标记、添加备注或回听对应原话。需要把整件事列为重点时，在时间线上左滑该事件。</li>
 <li>主卡上可以暂停 / 继续，也可以预约开始时间；忘了开，可以事后补选一段时间。</li>
 </ol>
-<p>选“培训”时不区分说话人，适合听课。桌面小组件“涛声快捷”可以一键开专题；专题进行中，小组件会变成“记一下”。</p>`,
+<p>选“培训”时不区分说话人，适合听课。桌面小组件“涛声快捷”可以一键开专题；专题进行中，可用小组件直接标记。</p>`,
       },
       {
         id: 'skills', title: '整理技能', summary: '会议速记、收工打卡、每周回顾……自动出卡片。',
@@ -290,7 +290,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <blockquote>Only trust the officially signed APK. The certificate fingerprint and SHA-256 are on <a href="/en/download#verify">Install &amp; verify</a>.</blockquote>
 <h3>Setup wizard (about 3 minutes)</h3>
 <ol>
-<li><strong>Permissions</strong>: microphone, notifications and battery whitelist, each explained before Android asks. The on-device transcription model (170–330 MB) downloads in the background; you’re warned on mobile data. On-device transcription is the default — free, and audio never leaves the phone.</li>
+<li><strong>Permissions</strong> — The app explains microphone access, notifications and battery settings before Android asks. The release APK includes the transcription model. By default, transcription runs offline on your phone.</li>
 <li><strong>Digest model</strong>: the default is the <a href="#official">official digest service</a> — no other sign-up, pay per use in credits. To use your own key, tap “I have my own LLM key” → “Get a DeepSeek key”, create and copy a key, and TaoSheng picks it up from the clipboard and tests it. You can skip this for now.</li>
 <li><strong>Say something</strong>: once the model is ready, speak a sentence and see the transcript, events and todos appear.</li>
 <li><strong>Optional</strong>: keep-alive, backup, push and places. Set up <a href="#background">keep-alive</a> first.</li>
@@ -312,7 +312,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <p>TaoSheng works in two steps: <strong>transcribe</strong> speech to text, then let an <strong>LLM organize</strong> it into events, todos and memories. You choose each independently.</p>
 <h3>Transcription: Settings → Capture → Transcription</h3>
 <table>
-<tr><th>On-device (default)</th><td>Most private and free. SenseVoice runs fully offline and still separates speakers. Snapdragon 8 Gen 1 through 8 Elite Gen 5 get an NPU model automatically (only tested on 8 Gen 3); otherwise it falls back to the CPU.</td></tr>
+<tr><th>On-device (default)</th><td>SenseVoice transcribes offline and supports speaker separation. Six Snapdragon chips have built-in NPU models. Compatible Kirin phones can try HiAI after a self-test. If acceleration is unavailable, the app uses the CPU and adjusts parallelism to battery level, temperature and available memory.</td></tr>
 <tr><th>Official cloud</th><td>More accurate without getting your own key. Billed in credits by audio length, off by default; turning it on explains that it costs more and that audio passes through the official server (not stored). Set a daily credit limit; past it, the rest of the day falls back to on-device.</td></tr>
 <tr><th>Doubao</th><td>Faster and more accurate. Use a Doubao speech API key, or a Volcengine Agent Plan key.</td></tr>
 <tr><th>Alibaba Qwen</th><td>Lots of multi-person conversation; the service separates speakers itself.</td></tr>
@@ -384,7 +384,7 @@ export const guide: Record<'zh' | 'en', { title: string; desc: string; lead: str
 <li>On Today, tap <strong>◉ Topic</strong> on the orange card and pick meeting, class, call/interview or script.</li>
 <li>It organizes as you go in ten-minute blocks, so notes arrive soon after you finish — even when speakers are unknown.</li>
 <li>Notes open with a summary and conclusions for the whole session; key points come in half-hour sections of 3–5 items each. Action items only include things someone agreed to or was assigned; decisions only what was clearly settled.</li>
-<li>Tap “📍 Mark” at important moments for extra detail and kept audio.</li>
+<li>Tap the star on Today to mark a moment. Hold it to review marks, add notes or replay matching audio. Swipe left on the timeline to star a whole event.</li>
 <li>Pause, resume, schedule ahead, or select a past time range afterwards.</li>
 </ol>`,
       },
